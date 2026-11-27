@@ -1,0 +1,30 @@
+# Bourne optimised codegen, trial A (2026-11-03): sa2-nx's option set without the ones that turn guest registers into
+# C++ locals across calls (non_volatile_as_local, non_argument_as_local, elide_lr_stores, reserved_as_local), which need
+# per-function audits (setjmp, C++ EH funclets) and are the likely cause of Shank 1's hang. Root keys only.
+# Trial B (2026-11-13): the "diet" too (sa2-nx's round 7: registers kept as C++ locals across calls, no
+# __savegprlr/__restgprlr helpers, no ctx.lr store before every call). The bazaar's bottleneck thread spends 5.7 % in
+# those helpers alone. Audited with tools/read_before_write.py after every codegen; trial A kept as
+# out/codegen_flavor_round2.toml with its generated tree in out/gen_backup_round2.
+reserved_as_local = true
+non_volatile_as_local = true
+non_argument_as_local = true
+elide_lr_stores = true
+# Functions that take a value in r0/r11/r12/f0 (tools/non_argument_audit.py --with-option): the stack probe (frame
+# size in r12) and two that read r11 on entry. They keep those registers in ctx.
+non_argument_as_local_keep = [0x82EABF64, 0x825842C4, 0x82EBC4A4]
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fp_moves_modeless = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = false
+fcti_inline = true
+fp_copy_pairs = true
+div_inline = true
+rotate_word_shifts = true
+fp_copy_forwarding = true
+dcbt_prefetch = true

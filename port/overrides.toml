@@ -1,0 +1,2147 @@
+# The Bourne Conspiracy (title 565507D4, default.xex): analysis corrections for the code generator.
+# Keep [[switch_tables]] BEFORE [functions]: the runtime gap resolver appends to the end of this file.
+
+[functions]
+"0x82419470" = { }  # from 0x82688358
+"0x8241A660" = { }  # from 0x82632160
+"0x8241A710" = { }  # from 0x826321E0
+"0x8241AB78" = { }  # from 0x82631C28
+"0x8247BDC8" = { }  # from 0x826883E8
+"0x8247CB08" = { }  # from 0x825DEF98
+"0x8247CB30" = { }  # from 0x825DF078
+"0x8247CB60" = { }  # from 0x825DF0B8
+"0x82524BF0" = { }  # from 0x82630570
+"0x82525020" = { }  # from 0x824B92C0
+"0x825DEFC0" = { }  # from 0x827320E8
+"0x825DF028" = { }  # from 0x827318E0
+"0x825DF070" = { }  # from 0x82731E88
+"0x825DF0A8" = { }  # from 0x827322D0
+"0x825DF0E0" = { }  # from 0x82731538
+"0x825DF120" = { }  # from 0x82731F00
+"0x826882F0" = { }  # from 0x8262FF48
+"0x82723EA8" = { }  # from 0x826E7930
+"0x827AC8B0" = { }  # from 0x8241A958
+"0x827AC998" = { }  # from 0x8241A5A8
+"0x82D69618" = { }  # from 0x82DB18F4
+"0x82D69628" = { }  # from 0x82DB24A4
+"0x82D69638" = { }  # from 0x82DB20E4
+"0x82D69648" = { }  # from 0x82DB22B4
+"0x82D69658" = { }  # from 0x82DB1F4C
+"0x82D69668" = { }  # from 0x82DB2CA4
+"0x82D69678" = { }  # from 0x82DB311C
+"0x82D69688" = { }  # from 0x82DB26FC
+"0x82D69698" = { }  # from 0x82DB1CD4
+"0x82D696A8" = { }  # from 0x82C66BAC
+"0x82D696B8" = { }  # from 0x82DB1A94
+"0x82D696C8" = { }  # from 0x82DB2914
+"0x82F01898" = { }  # from 0x83204C70
+"0x830F3FB0" = { }  # from 0x830F490C
+"0x8247CB88" = { }  # from 0x825DF0E0
+"0x8247CBC8" = { }  # from 0x825DF120
+"0x827AC740" = { }  # from 0x8241A710
+"0x827ACB78" = { }  # from 0x8241AB78
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 116-byte gap 0x83028D40-0x83028DB4; only this address is declared.
+"0x83028D40" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Observed entry +0x70 inside the 148-byte gap 0x824B9A70-0x824B9B04; only this address is declared.
+"0x824B9AE0" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 36-byte gap 0x82524240-0x82524264; only this address is declared.
+"0x82524240" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 36-byte gap 0x82524B98-0x82524BBC; only this address is declared.
+"0x82524B98" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 36-byte gap 0x825CED58-0x825CED7C; only this address is declared.
+"0x825CED58" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Observed entry +0x78 inside the 156-byte gap 0x824B86B0-0x824B874C; only this address is declared.
+"0x824B8728" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 36-byte gap 0x82581378-0x8258139C; only this address is declared.
+"0x82581378" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 36-byte gap 0x827AC5F0-0x827AC614; only this address is declared.
+"0x827AC5F0" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Observed entry +0x40 inside the 100-byte gap 0x826874D8-0x8268753C; only this address is declared.
+"0x82687518" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 36-byte gap 0x826304B0-0x826304D4; only this address is declared.
+"0x826304B0" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 8-byte gap 0x82BE7C88-0x82BE7C90; only this address is declared.
+"0x82BE7C88" = { }
+
+# Runtime auto-resolve candidate, accepted from an observed indirect-call failure.
+# Exact start the 36-byte gap 0x824190A0-0x824190C4; only this address is declared.
+"0x824190A0" = { }
+
+# Code pointers into unclaimed gaps, stored in data (vtables, callback tables) or built in code (lis/addi:
+# callbacks passed at run time), accepted by tools/pointer_fixpoint.py pass 1: the scratch listing fits
+# in the gap (or continues only into a registered function it branches to: "then the registered tail"),
+# ends in a terminator and reads no register that is undefined at a function entry. The comment says
+# where the pointer is stored ("pointer at") or built ("built at", inside the code range).
+"0x82325A68" = {share_registers = true }  # 4 instructions, pointer at 0x822756D8
+"0x824191D8" = { }  # 4 instructions, built at 0x8242F40C
+"0x82419248" = { }  # 4 instructions, built at 0x8241BD70
+"0x82419408" = { }  # 1 instructions, pointer at 0x8201BC74
+"0x82419440" = { }  # 4 instructions, built at 0x8241BF40
+"0x82419450" = { }  # 1 instructions, pointer at 0x8201BDEC
+"0x824194A0" = { }  # 4 instructions, built at 0x8241C0F0
+"0x824194B0" = { }  # 9 in the gap, then the registered tail sub_824194D4, pointer at 0x820228CC
+"0x82419678" = { }  # 4 instructions, built at 0x8241C1F8
+"0x82419688" = { }  # 4 instructions, built at 0x8243BE68
+"0x82419698" = { }  # 4 instructions, built at 0x8243C000
+"0x824196C8" = { }  # 1 instructions, pointer at 0x8201EECC (+17 more)
+"0x82419728" = { }  # 4 instructions, built at 0x8241C4D0
+"0x824198A8" = { }  # 1 instructions, built at 0x8241CA1C
+"0x8241A190" = { }  # 4 instructions, built at 0x82463540
+"0x8241A1A0" = { }  # 4 instructions, built at 0x82462E08
+"0x8241A1B0" = { }  # 4 instructions, built at 0x82462ED4
+"0x8241A1C0" = { }  # 4 instructions, built at 0x8246339C
+"0x8241A650" = { }  # 4 instructions, built at 0x824696CC
+"0x8241A6D8" = { }  # 4 instructions, built at 0x8246987C
+"0x8241A6E8" = { }  # 4 instructions, built at 0x82469954
+"0x8241A6F8" = { }  # 6 instructions, built at 0x82469A2C
+"0x8241A850" = { }  # 1 instructions, pointer at 0x820255E8
+"0x8241A8E0" = { }  # 6 instructions, built at 0x82469CB4
+"0x8241A8F8" = { }  # 4 instructions, built at 0x82469D8C
+"0x8241A908" = { }  # 4 instructions, built at 0x82469E64
+"0x8241A918" = { }  # 4 instructions, built at 0x82469F3C
+"0x8241A928" = { }  # 1 instructions, pointer at 0x820259BC
+"0x8241A9E0" = { }  # 4 instructions, built at 0x8246A0EC
+"0x8241A9F0" = { }  # 6 instructions, built at 0x8246A1C4
+"0x8241AA08" = { }  # 4 instructions, built at 0x8246A29C
+"0x8241AA18" = { }  # 4 instructions, built at 0x8246A374
+"0x8241AA28" = { }  # 6 instructions, built at 0x8246A44C
+"0x8241AA40" = { }  # 1 instructions, pointer at 0x82025BF4
+"0x8241AB30" = { }  # 4 instructions, built at 0x8246A5FC
+"0x8241AB40" = { }  # 6 instructions, built at 0x8246A6D4
+"0x8241AB58" = { }  # 4 instructions, built at 0x8246A7AC
+"0x8241AB68" = { }  # 4 instructions, built at 0x8246A884
+"0x8241AC18" = { }  # 6 instructions, built at 0x8246AA34
+"0x8241AC30" = { }  # 4 instructions, built at 0x8246AB0C
+"0x8241AC40" = { }  # 4 instructions, built at 0x8246ABE4
+"0x8241AC50" = { }  # 4 instructions, built at 0x8246ACBC
+"0x8241AC60" = { }  # 4 instructions, built at 0x8246AD94
+"0x8241AC70" = { }  # 4 instructions, built at 0x8246AE6C
+"0x8241AC80" = { }  # 4 instructions, built at 0x82467614
+"0x8241AC90" = { }  # 4 instructions, built at 0x82467944
+"0x8241AD40" = { }  # 4 instructions, built at 0x82468208
+"0x8241AD50" = { }  # 4 instructions, built at 0x824682D4
+"0x8241AD60" = { }  # 5 instructions, built at 0x82468604
+"0x8241AD88" = { }  # 4 instructions, built at 0x8246879C
+"0x8241AD98" = { }  # 4 instructions, built at 0x82468B98
+"0x8241ADA8" = { }  # 6 instructions, built at 0x82468C64
+"0x8241ADC0" = { }  # 1 instructions, built at 0x82468D30
+"0x8241ADD8" = { }  # 1 instructions, built at 0x824691F8
+"0x8241ADF0" = { }  # 1 instructions, pointer at 0x82023074
+"0x8246BD40" = { }  # 1 instructions, pointer at 0x8203A6C0
+"0x8246CAA0" = { }  # 4 instructions, built at 0x82443A10 (+1 more)
+"0x824794A0" = { }  # 4 instructions, pointer at 0x82022180 (+76 more)
+"0x824794B0" = { }  # 1 instructions, pointer at 0x82022190 (+47 more)
+"0x8247B9E8" = { }  # 4 instructions, built at 0x8241CCB0
+"0x8247B9F8" = { }  # 4 instructions, built at 0x8241CDA8
+"0x8247C940" = { }  # 4 instructions, built at 0x8241D708
+"0x8247CA90" = { }  # 4 instructions, pointer at 0x8202F404 (+287 more)
+"0x8247CAA0" = { }  # 8 instructions, pointer at 0x8202F440 (+323 more)
+"0x8247CAE8" = { }  # 4 instructions, built at 0x8241E504
+"0x8247CAF8" = { }  # 4 instructions, built at 0x8241E5DC
+"0x8247CC18" = { }  # 4 instructions, built at 0x8241D9D0
+"0x8247CC28" = { }  # 4 instructions, built at 0x8241DA9C
+"0x8247CC38" = { }  # 4 instructions, built at 0x8241DB68
+"0x8247CC48" = { }  # 4 instructions, built at 0x8241DC34
+"0x8247CC58" = { }  # 4 instructions, built at 0x8241DD00
+"0x8247CC68" = { }  # 4 instructions, built at 0x8241DDCC
+"0x8247CC78" = { }  # 4 instructions, built at 0x8241DE98
+"0x8247CC88" = { }  # 6 instructions, built at 0x8241DF64
+"0x8247CCA0" = { }  # 4 instructions, built at 0x8241E294
+"0x8247CCB0" = { }  # 4 instructions, built at 0x8241E360
+"0x824AFA40" = { }  # 2 instructions, pointer at 0x8202D208 (+300 more)
+"0x824B2F70" = { }  # 2 instructions, pointer at 0x8202F454 (+8 more)
+"0x824B7FA0" = { }  # 4 instructions, built at 0x824FCE44
+"0x824B7FB0" = { }  # 4 instructions, built at 0x824FD174
+"0x824B81B8" = { }  # 1 instructions, pointer at 0x82044268
+"0x824B82A8" = { }  # 6 instructions, built at 0x82515D94
+"0x824B82C0" = { }  # 4 instructions, built at 0x82515E6C
+"0x824B82D0" = { }  # 4 instructions, built at 0x82515F44
+"0x824B82E0" = { }  # 4 instructions, built at 0x8251601C
+"0x824B82F0" = { }  # 1 instructions, pointer at 0x82044BA4
+"0x824B8328" = { }  # 1 instructions, pointer at 0x820448D8
+"0x824B83B0" = { }  # 4 instructions, built at 0x825161CC
+"0x824B83C0" = { }  # 6 instructions, built at 0x825162A4
+"0x824B83D8" = { }  # 4 instructions, built at 0x8251637C
+"0x824B83E8" = { }  # 4 instructions, built at 0x82516454
+"0x824B83F8" = { }  # 6 instructions, built at 0x8251652C
+"0x824B8410" = { }  # 1 instructions, pointer at 0x82044E38
+"0x824B84C0" = { }  # 4 instructions, built at 0x825166DC
+"0x824B84D0" = { }  # 1 instructions, pointer at 0x8204507C
+"0x824B85A8" = { }  # 4 instructions, built at 0x8251688C
+"0x824B85B8" = { }  # 6 instructions, built at 0x82516964
+"0x824B85D0" = { }  # 4 instructions, built at 0x82516A3C
+"0x824B85E0" = { }  # 4 instructions, built at 0x82516B14
+"0x824B85F0" = { }  # 1 instructions, pointer at 0x8204542C
+"0x824B86B0" = { }  # 6 instructions, built at 0x82516CC4
+"0x824B86C8" = { }  # 4 instructions, built at 0x82516D9C
+"0x824B86D8" = { }  # 4 instructions, built at 0x82516E74
+"0x824B86E8" = { }  # 4 instructions, built at 0x82516F4C
+"0x824B86F8" = { }  # 4 instructions, built at 0x82517024
+"0x824B8708" = { }  # 4 instructions, built at 0x825170FC
+"0x824B8718" = { }  # 4 instructions, built at 0x82515650
+"0x824B87F0" = { }  # 4 instructions, built at 0x824C23E8
+"0x824B8800" = { }  # 4 instructions, built at 0x824C24B4
+"0x824B8D90" = { }  # 4 instructions, built at 0x824DBC78
+"0x824B8DA0" = { }  # 6 instructions, built at 0x824DBD44
+"0x824B8DB8" = { }  # 6 instructions, built at 0x824DBE10
+"0x824B90E0" = { }  # 1 instructions, pointer at 0x820419B0
+"0x824B91D0" = { }  # 6 instructions, built at 0x824DCBE0
+"0x824B91E8" = { }  # 4 instructions, built at 0x824DCCB8
+"0x824B91F8" = { }  # 4 instructions, built at 0x824DCD90
+"0x824B9208" = { }  # 4 instructions, built at 0x824DCE68
+"0x824B9218" = { }  # 1 instructions, pointer at 0x820422EC
+"0x824B9250" = { }  # 1 instructions, pointer at 0x82042020
+"0x824B92D8" = { }  # 4 instructions, built at 0x824DD018
+"0x824B92E8" = { }  # 6 instructions, built at 0x824DD0F0
+"0x824B9300" = { }  # 4 instructions, built at 0x824DD1C8
+"0x824B9310" = { }  # 4 instructions, built at 0x824DD2A0
+"0x824B9320" = { }  # 6 instructions, built at 0x824DD378
+"0x824B9338" = { }  # 1 instructions, pointer at 0x82042580
+"0x824B93E8" = { }  # 4 instructions, built at 0x824DD528
+"0x824B93F8" = { }  # 1 instructions, pointer at 0x820427C4
+"0x824B94D0" = { }  # 4 instructions, built at 0x824DD6D8
+"0x824B94E0" = { }  # 6 instructions, built at 0x824DD7B0
+"0x824B94F8" = { }  # 4 instructions, built at 0x824DD888
+"0x824B9508" = { }  # 4 instructions, built at 0x824DD960
+"0x824B9518" = { }  # 1 instructions, pointer at 0x82042B74
+"0x824B95D8" = { }  # 6 instructions, built at 0x824DDB10
+"0x824B95F0" = { }  # 4 instructions, built at 0x824DDBE8
+"0x824B9600" = { }  # 4 instructions, built at 0x824DDCC0
+"0x824B9610" = { }  # 4 instructions, built at 0x824DDD98
+"0x824B9620" = { }  # 4 instructions, built at 0x824DDE70
+"0x824B9630" = { }  # 4 instructions, built at 0x824DDF48
+"0x824B9640" = { }  # 4 instructions, built at 0x824DC700
+"0x824B9650" = { }  # 3 instructions, built at 0x824DC898
+"0x824B9A70" = { }  # 4 instructions, built at 0x824C2C20
+"0x824B9A80" = { }  # 4 instructions, built at 0x824C2CF8
+"0x824B9A90" = { }  # 4 instructions, built at 0x824C2DD0
+"0x824B9AA0" = { }  # 4 instructions, built at 0x824C2EA8
+"0x824B9AB0" = { }  # 4 instructions, built at 0x824C2F80
+"0x824B9AC0" = { }  # 4 instructions, built at 0x824C2A88
+"0x824B9AD0" = { }  # 4 instructions, built at 0x824C2B54
+"0x824B9B68" = { }  # 1 instructions, pointer at 0x8203FBE4
+"0x824B9E78" = { }  # 4 instructions, built at 0x824FDC30
+"0x824B9E88" = { }  # 4 instructions, built at 0x824FDCFC
+"0x824B9E98" = { }  # 1 instructions, built at 0x824FDE94
+"0x824BBCA0" = { }  # 11 instructions, pointer at 0x820183DC (+2 more)
+"0x824BFB88" = { }  # 12 instructions, pointer at 0x82039E80
+"0x824BFBB8" = { }  # 12 instructions, pointer at 0x82039E84
+"0x824BFBE8" = { }  # 12 instructions, pointer at 0x82039E88
+"0x824BFC18" = { }  # 12 instructions, pointer at 0x82039E90
+"0x824BFC48" = { }  # 12 instructions, pointer at 0x82039E94
+"0x824BFC78" = { }  # 12 instructions, pointer at 0x82039E98
+"0x824BFCA8" = { }  # 12 instructions, pointer at 0x82039E9C
+"0x824BFCD8" = { }  # 12 instructions, pointer at 0x82039EA0
+"0x824BFD08" = { }  # 12 instructions, pointer at 0x82039EA4
+"0x824BFD38" = { }  # 12 instructions, pointer at 0x82039EA8
+"0x824BFD68" = { }  # 12 instructions, pointer at 0x82039EAC
+"0x824BFD98" = { }  # 12 instructions, pointer at 0x82039EB0
+"0x824BFDC8" = { }  # 13 instructions, pointer at 0x82039EB4
+"0x824BFE30" = { }  # 12 instructions, pointer at 0x82039F0C
+"0x824BFE60" = { }  # 12 instructions, pointer at 0x82039F10
+"0x824BFE90" = { }  # 12 instructions, pointer at 0x82039F14
+"0x824BFEC0" = { }  # 12 instructions, pointer at 0x82039F18
+"0x824BFEF0" = { }  # 12 instructions, pointer at 0x82039F20
+"0x824BFF20" = { }  # 12 instructions, pointer at 0x82039F24
+"0x824BFF50" = { }  # 12 instructions, pointer at 0x82039F28
+"0x824BFF80" = { }  # 12 instructions, pointer at 0x82039F2C
+"0x824BFFB0" = { }  # 12 instructions, pointer at 0x82039F30
+"0x824BFFE0" = { }  # 12 instructions, pointer at 0x82039F34
+"0x824C0010" = { }  # 12 instructions, pointer at 0x82039F38
+"0x824C0040" = { }  # 12 instructions, pointer at 0x82039F3C
+"0x824C0070" = { }  # 12 instructions, pointer at 0x82039F40
+"0x824C00A0" = { }  # 13 instructions, pointer at 0x82039F44
+"0x824C0108" = { }  # 12 instructions, pointer at 0x8203848C
+"0x824C0138" = { }  # 12 instructions, pointer at 0x82038490
+"0x824C0168" = { }  # 12 instructions, pointer at 0x82038494
+"0x824C0198" = { }  # 12 instructions, pointer at 0x82038498
+"0x824C01C8" = { }  # 12 instructions, pointer at 0x820384A0
+"0x824C01F8" = { }  # 12 instructions, pointer at 0x820384A4
+"0x824C0228" = { }  # 12 instructions, pointer at 0x820384A8
+"0x824C0258" = { }  # 12 instructions, pointer at 0x820384AC
+"0x824C0288" = { }  # 12 instructions, pointer at 0x820384B0
+"0x824C02B8" = { }  # 12 instructions, pointer at 0x820384B4
+"0x824C02E8" = { }  # 12 instructions, pointer at 0x820384B8
+"0x824C0318" = { }  # 12 instructions, pointer at 0x820384BC
+"0x824C0348" = { }  # 12 instructions, pointer at 0x820384C0
+"0x824C0378" = { }  # 13 instructions, pointer at 0x820384C4
+"0x824C03E0" = { }  # 12 instructions, pointer at 0x8203C65C
+"0x824C0410" = { }  # 12 instructions, pointer at 0x8203C660
+"0x824C0440" = { }  # 12 instructions, pointer at 0x8203C664
+"0x824C0470" = { }  # 12 instructions, pointer at 0x8203C668
+"0x824C0540" = { }  # 12 instructions, pointer at 0x8203C674
+"0x824C0570" = { }  # 12 instructions, pointer at 0x8203C678
+"0x824C05A0" = { }  # 12 instructions, pointer at 0x8203C67C
+"0x824C05D0" = { }  # 12 instructions, pointer at 0x8203C680
+"0x824C0600" = { }  # 12 instructions, pointer at 0x8203C684
+"0x824C0630" = { }  # 12 instructions, pointer at 0x8203C688
+"0x824C0660" = { }  # 12 instructions, pointer at 0x8203C68C
+"0x824C0690" = { }  # 12 instructions, pointer at 0x8203C690
+"0x824C06C0" = { }  # 13 instructions, pointer at 0x8203C694
+"0x824C0728" = { }  # 12 instructions, pointer at 0x8203A17C
+"0x824C0758" = { }  # 12 instructions, pointer at 0x8203A180
+"0x824C0788" = { }  # 12 instructions, pointer at 0x8203A184
+"0x824C07B8" = { }  # 12 instructions, pointer at 0x8203A188
+"0x824C0888" = { }  # 12 instructions, pointer at 0x8203A194
+"0x824C08B8" = { }  # 12 instructions, pointer at 0x8203A198
+"0x824C08E8" = { }  # 12 instructions, pointer at 0x8203A19C
+"0x824C0918" = { }  # 12 instructions, pointer at 0x8203A1A0
+"0x824C0948" = { }  # 12 instructions, pointer at 0x8203A1A4
+"0x824C0978" = { }  # 12 instructions, pointer at 0x8203A1A8
+"0x824C09A8" = { }  # 12 instructions, pointer at 0x8203A1AC
+"0x824C09D8" = { }  # 12 instructions, pointer at 0x8203A1B0
+"0x824C0A08" = { }  # 13 instructions, pointer at 0x8203A1B4
+"0x824C0A70" = { }  # 12 instructions, pointer at 0x8203A0EC
+"0x824C0AA0" = { }  # 12 instructions, pointer at 0x8203A0F0
+"0x824C0AD0" = { }  # 12 instructions, pointer at 0x8203A0F4
+"0x824C0B00" = { }  # 12 instructions, pointer at 0x8203A0F8
+"0x824C0BD0" = { }  # 12 instructions, pointer at 0x8203A104
+"0x824C0C00" = { }  # 12 instructions, pointer at 0x8203A108
+"0x824C0C30" = { }  # 12 instructions, pointer at 0x8203A10C
+"0x824C0C60" = { }  # 12 instructions, pointer at 0x8203A110
+"0x824C0C90" = { }  # 12 instructions, pointer at 0x8203A114
+"0x824C0CC0" = { }  # 12 instructions, pointer at 0x8203A118
+"0x824C0CF0" = { }  # 12 instructions, pointer at 0x8203A11C
+"0x824C0D20" = { }  # 12 instructions, pointer at 0x8203A120
+"0x824C0D50" = { }  # 13 instructions, pointer at 0x8203A124
+"0x824C0DB8" = { }  # 12 instructions, pointer at 0x820385AC
+"0x824C0DE8" = { }  # 12 instructions, pointer at 0x820385B0
+"0x824C0E18" = { }  # 12 instructions, pointer at 0x820385B4
+"0x824C0E48" = { }  # 12 instructions, pointer at 0x820385B8
+"0x824C0F18" = { }  # 12 instructions, pointer at 0x820385C4
+"0x824C0F48" = { }  # 12 instructions, pointer at 0x820385C8
+"0x824C0F78" = { }  # 12 instructions, pointer at 0x820385CC
+"0x824C0FA8" = { }  # 12 instructions, pointer at 0x820385D0
+"0x824C0FD8" = { }  # 12 instructions, pointer at 0x820385D4
+"0x824C1008" = { }  # 12 instructions, pointer at 0x820385D8
+"0x824C1038" = { }  # 12 instructions, pointer at 0x820385DC
+"0x824C1068" = { }  # 12 instructions, pointer at 0x820385E0
+"0x824C1098" = { }  # 13 instructions, pointer at 0x820385E4
+"0x824C1100" = { }  # 12 instructions, pointer at 0x8203C7AC
+"0x824C1130" = { }  # 12 instructions, pointer at 0x8203C7B0
+"0x824C1160" = { }  # 12 instructions, pointer at 0x8203C7B4
+"0x824C1190" = { }  # 12 instructions, pointer at 0x8203C7B8
+"0x824C1260" = { }  # 12 instructions, pointer at 0x8203C7C4
+"0x824C1290" = { }  # 12 instructions, pointer at 0x8203C7C8
+"0x824C12C0" = { }  # 12 instructions, pointer at 0x8203C7CC
+"0x824C12F0" = { }  # 12 instructions, pointer at 0x8203C7D0
+"0x824C1320" = { }  # 12 instructions, pointer at 0x8203C7D4
+"0x824C1350" = { }  # 12 instructions, pointer at 0x8203C7D8
+"0x824C1380" = { }  # 12 instructions, pointer at 0x8203C7DC
+"0x824C13B0" = { }  # 12 instructions, pointer at 0x8203C7E0
+"0x824C13E0" = { }  # 13 instructions, pointer at 0x8203C7E4
+"0x82517620" = { }  # 1 instructions, pointer at 0x82056FCC (+2 more)
+"0x82518080" = { }  # 4 instructions, built at 0x824E6240 (+2 more)
+"0x82523498" = { }  # 4 instructions, built at 0x824C324C
+"0x825234A8" = { }  # 4 instructions, built at 0x824C3318
+"0x82523570" = { }  # 4 instructions, built at 0x824C43C4
+"0x82523580" = { }  # 1 instructions, built at 0x824C4D54
+"0x82523F90" = { }  # 4 instructions, built at 0x824C5468
+"0x82524AF0" = { }  # 6 instructions, built at 0x824C6670
+"0x82524B08" = { }  # 1 instructions, built at 0x824C673C
+"0x82524B20" = { }  # 4 instructions, built at 0x824C68D4
+"0x82524BE0" = { }  # 4 instructions, built at 0x824C753C
+"0x82524C68" = { }  # 3 instructions, built at 0x824C7398
+"0x82524FD8" = { }  # 6 instructions, built at 0x824CA164
+"0x82524FF0" = { }  # 4 instructions, built at 0x824CA23C
+"0x82525000" = { }  # 4 instructions, built at 0x824CA314
+"0x82525010" = { }  # 4 instructions, built at 0x824CA3EC
+"0x82525038" = { }  # 4 instructions, built at 0x824CA59C
+"0x82525048" = { }  # 6 instructions, built at 0x824CA674
+"0x82525060" = { }  # 4 instructions, built at 0x824CA74C
+"0x82525070" = { }  # 4 instructions, built at 0x824CA824
+"0x82525080" = { }  # 6 instructions, built at 0x824CA8FC
+"0x82525120" = { }  # 4 instructions, built at 0x824CAAAC
+"0x825251C8" = { }  # 4 instructions, built at 0x824CAC5C
+"0x825251D8" = { }  # 6 instructions, built at 0x824CAD34
+"0x825251F0" = { }  # 4 instructions, built at 0x824CAE0C
+"0x82525200" = { }  # 4 instructions, built at 0x824CAEE4
+"0x825252B8" = { }  # 6 instructions, built at 0x824CB094
+"0x825252D0" = { }  # 4 instructions, built at 0x824CB16C
+"0x825252E0" = { }  # 4 instructions, built at 0x824CB244
+"0x825252F0" = { }  # 4 instructions, built at 0x824CB31C
+"0x82525300" = { }  # 4 instructions, built at 0x824CB3F4
+"0x82525310" = { }  # 4 instructions, built at 0x824CB4CC
+"0x82525320" = { }  # 6 instructions, built at 0x824C7644
+"0x82525338" = { }  # 7 instructions, built at 0x824C7710
+"0x82525368" = { }  # 4 instructions, built at 0x824C7974
+"0x82525378" = { }  # 4 instructions, built at 0x824C7F08
+"0x82525388" = { }  # 4 instructions, built at 0x824C8568
+"0x82525398" = { }  # 4 instructions, built at 0x824C8634
+"0x825253A8" = { }  # 4 instructions, built at 0x824C8700
+"0x825253B8" = { }  # 6 instructions, built at 0x824C87CC
+"0x825253D0" = { }  # 6 instructions, built at 0x824C8898
+"0x825253E8" = { }  # 6 instructions, built at 0x824C8964
+"0x82525400" = { }  # 5 instructions, built at 0x824C8A30
+"0x82525428" = { }  # 4 instructions, built at 0x824C8BC8
+"0x82525438" = { }  # 6 instructions, built at 0x824C9228
+"0x82525450" = { }  # 4 instructions, built at 0x824C9EE8
+"0x82525670" = { }  # 4 instructions, built at 0x824CBB94
+"0x82525680" = { }  # 4 instructions, built at 0x824CBC60
+"0x82526760" = { }  # 3 instructions, built at 0x824C4034
+"0x825273A0" = { }  # 10 instructions, built at 0x824C455C
+"0x825273C8" = { }  # 6 instructions, built at 0x824C46F4
+"0x825279B0" = { }  # 12 instructions, pointer at 0x820531B8
+"0x82527A60" = { }  # 11 instructions, pointer at 0x82053214
+"0x82527B40" = { }  # 11 instructions, pointer at 0x82053228
+"0x82527D88" = { }  # 19 instructions, pointer at 0x820532AC
+"0x82527EC8" = { }  # 19 instructions, pointer at 0x82050B5C
+"0x825280C8" = { }  # 11 instructions, pointer at 0x82050C30
+"0x82528208" = { }  # 11 instructions, pointer at 0x82050CCC
+"0x825282E8" = { }  # 11 instructions, pointer at 0x82050CE0
+"0x82528428" = { }  # 11 instructions, pointer at 0x82055804
+"0x82528508" = { }  # 11 instructions, pointer at 0x82055818
+"0x825286B8" = { }  # 20 instructions, pointer at 0x82050DA8
+"0x82528708" = { }  # 19 instructions, pointer at 0x82050DAC
+"0x825289E0" = { }  # 12 instructions, pointer at 0x82050D18 (+1 more)
+"0x82528A10" = { }  # 12 instructions, pointer at 0x82050D1C (+1 more)
+"0x82528A40" = { }  # 12 instructions, pointer at 0x82050D20 (+1 more)
+"0x82528A70" = { }  # 12 instructions, pointer at 0x82050D28 (+1 more)
+"0x82528AA0" = { }  # 12 instructions, pointer at 0x82050D2C (+1 more)
+"0x82528AD0" = { }  # 12 instructions, pointer at 0x82050D30 (+1 more)
+"0x82528B00" = { }  # 12 instructions, pointer at 0x82050D34 (+1 more)
+"0x82528B30" = { }  # 12 instructions, pointer at 0x82050D38 (+1 more)
+"0x82528B60" = { }  # 12 instructions, pointer at 0x82050D3C (+1 more)
+"0x82528B90" = { }  # 12 instructions, pointer at 0x82050D40 (+1 more)
+"0x82528BC0" = { }  # 12 instructions, pointer at 0x82050D44 (+1 more)
+"0x82528BF0" = { }  # 12 instructions, pointer at 0x82050D48 (+1 more)
+"0x82528C20" = { }  # 13 instructions, pointer at 0x82050D4C (+1 more)
+"0x82528C88" = { }  # 20 instructions, pointer at 0x82050E30
+"0x82528CD8" = { }  # 19 instructions, pointer at 0x82050E4C
+"0x82528DC8" = { }  # 19 instructions, pointer at 0x82050ED4
+"0x82528EB8" = { }  # 19 instructions, pointer at 0x82050F44
+"0x82529A48" = { }  # 19 instructions, pointer at 0x8205339C
+"0x82529CE8" = { }  # 11 instructions, pointer at 0x820533CC
+"0x82529D48" = { }  # 12 instructions, pointer at 0x820532E8
+"0x82529D78" = { }  # 12 instructions, pointer at 0x820532EC
+"0x82529DA8" = { }  # 12 instructions, pointer at 0x820532F0
+"0x82529E78" = { }  # 12 instructions, pointer at 0x820532FC
+"0x82529EA8" = { }  # 12 instructions, pointer at 0x82053300
+"0x82529ED8" = { }  # 12 instructions, pointer at 0x82053304
+"0x82529F08" = { }  # 12 instructions, pointer at 0x82053308
+"0x82529F38" = { }  # 12 instructions, pointer at 0x8205330C
+"0x82529F68" = { }  # 12 instructions, pointer at 0x82053310
+"0x82529F98" = { }  # 12 instructions, pointer at 0x82053314
+"0x82529FC8" = { }  # 12 instructions, pointer at 0x82053318
+"0x82529FF8" = { }  # 13 instructions, pointer at 0x8205331C
+"0x8252A060" = { }  # 20 instructions, pointer at 0x820510D8
+"0x8252A0B0" = { }  # 19 instructions, pointer at 0x820510DC
+"0x8252A2E0" = { }  # 11 instructions, pointer at 0x820511D0
+"0x8252A4C0" = { }  # 11 instructions, pointer at 0x82050AC4 (+4 more)
+"0x8252A6A8" = { }  # 12 instructions, pointer at 0x82050A40 (+1 more)
+"0x8252A6D8" = { }  # 12 instructions, pointer at 0x82050A44 (+1 more)
+"0x8252A708" = { }  # 12 instructions, pointer at 0x82050A48 (+1 more)
+"0x8252A7D8" = { }  # 12 instructions, pointer at 0x82050A54 (+1 more)
+"0x8252A808" = { }  # 12 instructions, pointer at 0x82050A58 (+1 more)
+"0x8252A838" = { }  # 12 instructions, pointer at 0x82050A5C (+1 more)
+"0x8252A868" = { }  # 12 instructions, pointer at 0x82050A60 (+1 more)
+"0x8252A898" = { }  # 12 instructions, pointer at 0x82050A64 (+1 more)
+"0x8252A8C8" = { }  # 12 instructions, pointer at 0x82050A68 (+1 more)
+"0x8252A8F8" = { }  # 12 instructions, pointer at 0x82050A6C (+1 more)
+"0x8252A928" = { }  # 12 instructions, pointer at 0x82050A70 (+1 more)
+"0x8252A958" = { }  # 13 instructions, pointer at 0x82050A74 (+1 more)
+"0x8252A9C0" = { }  # 20 instructions, pointer at 0x820512D8
+"0x8252AA10" = { }  # 19 instructions, pointer at 0x820512F4
+"0x8252AB00" = { }  # 19 instructions, pointer at 0x82051364
+"0x8252C838" = { }  # 8 instructions, built at 0x824C6028
+"0x8252C858" = { }  # 8 instructions, built at 0x824C60F4
+"0x8252CEE8" = { }  # 20 instructions, pointer at 0x820518D0
+"0x8252CF38" = { }  # 19 instructions, pointer at 0x8205191C
+"0x8252CFB8" = { }  # 20 instructions, pointer at 0x82051928
+"0x8252D008" = { }  # 15 instructions, pointer at 0x82051920
+"0x8252D118" = { }  # 20 instructions, pointer at 0x82055908
+"0x8252D168" = { }  # 15 instructions, pointer at 0x82055900
+"0x82530AC0" = { }  # 13 instructions, built at 0x824C6C04
+"0x82537290" = { }  # 13 instructions, built at 0x824C9954
+"0x825427B0" = { }  # 10 instructions, built at 0x824C93C0
+"0x82573FF0" = { }  # 4 instructions, built at 0x8254BAD0 (+1 more)
+"0x82574000" = { }  # 4 instructions, built at 0x82572298 (+1 more)
+"0x82574010" = { }  # 4 instructions, built at 0x82572108 (+2 more)
+"0x825815C0" = { }  # 4 instructions, built at 0x824CCB30
+"0x825815D0" = { }  # 4 instructions, built at 0x824CCBFC
+"0x82583668" = { }  # 14 instructions, pointer at 0x82031C78 (+1 more)
+"0x82586450" = { }  # 11 instructions, pointer at 0x8205D00C (+1 more)
+"0x825864B0" = { }  # 12 instructions, pointer at 0x8205D040 (+1 more)
+"0x825864E0" = { }  # 11 instructions, pointer at 0x8205D010 (+1 more)
+"0x82588EE0" = { }  # 24 instructions, built at 0x824CD7F8
+"0x82588F40" = { }  # 13 instructions, pointer at 0x8205F4F4
+"0x8258A328" = { }  # 16 instructions, built at 0x8259A760 (+1 more)
+"0x8258A3D0" = { }  # 29 instructions, pointer at 0x8205F654 (+1 more)
+"0x825CED20" = { }  # 4 instructions, built at 0x824CFB88
+"0x825CED30" = { }  # 4 instructions, built at 0x824CFC54
+"0x825CEDA0" = { }  # 4 instructions, built at 0x824D00BC
+"0x825CEDB0" = { }  # 1 instructions, pointer at 0x8206438C
+"0x825CEEB8" = { }  # 4 instructions, built at 0x824D0824
+"0x825CEEC8" = { }  # 4 instructions, built at 0x824D08FC
+"0x825CEED8" = { }  # 4 instructions, built at 0x824D09D4
+"0x825CEEE8" = { }  # 4 instructions, built at 0x824D0AAC
+"0x825CEEF8" = { }  # 4 instructions, built at 0x824D01B8
+"0x825CEF08" = { }  # 4 instructions, built at 0x824D0284
+"0x825CEF18" = { }  # 4 instructions, built at 0x824D0350
+"0x825CEF28" = { }  # 6 instructions, built at 0x824D041C
+"0x825CEF40" = { }  # 4 instructions, built at 0x824D04E8
+"0x825CEF50" = { }  # 4 instructions, built at 0x824D05B4
+"0x825CEF60" = { }  # 4 instructions, built at 0x824D0680
+"0x825DEC50" = { }  # 4 instructions, built at 0x82602390
+"0x825DED30" = { }  # 5 instructions, pointer at 0x8206BAC4
+"0x825DF018" = { }  # 4 instructions, built at 0x8260303C
+"0x825DF060" = { }  # 4 instructions, built at 0x826031EC
+"0x825DF170" = { }  # 4 instructions, built at 0x82602A90
+"0x825DF180" = { }  # 6 instructions, built at 0x82602B5C
+"0x825DF198" = { }  # 4 instructions, built at 0x82602C28
+"0x825DF1A8" = { }  # 4 instructions, built at 0x82602CF4
+"0x825DF1B8" = { }  # 4 instructions, built at 0x82602DC0
+"0x825E4F78" = { }  # 13 instructions, built at 0x8260AFDC
+"0x8262DEF8" = { }  # 1 instructions, pointer at 0x8206BE88 (+8 more)
+"0x8262FF88" = { }  # 4 instructions, built at 0x825DF5D0
+"0x8262FF98" = { }  # 1 instructions, pointer at 0x8207FBFC
+"0x8262FFE0" = { }  # 4 instructions, built at 0x825DF780
+"0x8262FFF0" = { }  # 9 in the gap, then the registered tail sub_82630014, pointer at 0x820807DC
+"0x82630010" = { }  # 1 instructions, built at 0x82664D6C
+"0x826302A0" = { }  # 4 instructions, built at 0x825EA0A8
+"0x826302B0" = { }  # 69 in the gap, then the registered tail sub_826303C4, pointer at 0x82080844 (+1 more)
+"0x82630460" = { }  # 4 instructions, built at 0x825EA5B8
+"0x82630470" = { }  # 4 instructions, built at 0x825EA348
+"0x82630480" = { }  # 4 instructions, built at 0x825EA414
+"0x82630508" = { }  # 1 instructions, pointer at 0x8207EF20
+"0x82630528" = { }  # 1 instructions, pointer at 0x8207F01C
+"0x82630C30" = { }  # 4 instructions, built at 0x825F2E40
+"0x82630C40" = { }  # 1 instructions, pointer at 0x820824BC
+"0x82630CC0" = { }  # 4 instructions, built at 0x825F2FF0
+"0x82630CD0" = { }  # 4 instructions, built at 0x825F40D0
+"0x82630CE0" = { }  # 4 instructions, built at 0x825F4280
+"0x82630CF0" = { }  # 4 instructions, built at 0x825F4430
+"0x82630D00" = { }  # 4 instructions, built at 0x825F45E0
+"0x82630D10" = { }  # 4 instructions, built at 0x825F46B8
+"0x82630D20" = { }  # 6 instructions, built at 0x825F4790
+"0x82630D38" = { }  # 6 instructions, built at 0x825F4868
+"0x82630D50" = { }  # 4 instructions, built at 0x825F4940
+"0x82630D60" = { }  # 4 instructions, built at 0x825F4A18
+"0x82630D70" = { }  # 4 instructions, built at 0x825F4AF0
+"0x82630D80" = { }  # 4 instructions, built at 0x825F4BC8
+"0x82630D90" = { }  # 4 instructions, built at 0x825F4CA0
+"0x82630DA0" = { }  # 4 instructions, built at 0x825F4D78
+"0x82630DB0" = { }  # 4 instructions, built at 0x825F4E50
+"0x82630DC0" = { }  # 4 instructions, built at 0x825F4F28
+"0x82630DD0" = { }  # 6 instructions, built at 0x825F5000
+"0x82630DE8" = { }  # 4 instructions, built at 0x825F50D8
+"0x82630DF8" = { }  # 4 instructions, built at 0x825F51B0
+"0x82630E08" = { }  # 6 instructions, built at 0x825F5288
+"0x82630E20" = { }  # 6 instructions, built at 0x825F5360
+"0x82630E38" = { }  # 4 instructions, built at 0x825F5438
+"0x82630E48" = { }  # 4 instructions, built at 0x825F5510
+"0x82630E58" = { }  # 4 instructions, built at 0x825F55E8
+"0x82630E68" = { }  # 4 instructions, built at 0x825F56C0
+"0x82630E78" = { }  # 4 instructions, built at 0x825F5798
+"0x82630E88" = { }  # 4 instructions, built at 0x825F5870
+"0x82630E98" = { }  # 4 instructions, built at 0x825F5948
+"0x82630EA8" = { }  # 4 instructions, built at 0x825F5A20
+"0x82630EB8" = { }  # 4 instructions, built at 0x825F5AF8
+"0x82630EC8" = { }  # 4 instructions, built at 0x825F5BD0
+"0x82630ED8" = { }  # 4 instructions, built at 0x825F5CA8
+"0x82630EE8" = { }  # 4 instructions, built at 0x825F5D80
+"0x82630EF8" = { }  # 8 instructions, pointer at 0x820832D0
+"0x82630F80" = { }  # 4 instructions, built at 0x825F5F30
+"0x82630F90" = { }  # 4 instructions, built at 0x825F6008
+"0x82630FA0" = { }  # 4 instructions, built at 0x825F60E0
+"0x82630FB0" = { }  # 4 instructions, built at 0x825F61B8
+"0x82630FC0" = { }  # 4 instructions, built at 0x825F6290
+"0x82630FD0" = { }  # 4 instructions, built at 0x825F6440
+"0x82630FE0" = { }  # 4 instructions, built at 0x825F6518
+"0x82630FF0" = { }  # 6 instructions, built at 0x825F65F0
+"0x82631008" = { }  # 6 instructions, built at 0x825F66C8
+"0x82631020" = { }  # 4 instructions, built at 0x825F67A0
+"0x82631030" = { }  # 4 instructions, built at 0x825F6950
+"0x82631040" = { }  # 1 instructions, pointer at 0x82083B64
+"0x82631078" = { }  # 4 instructions, built at 0x825F6B00
+"0x82631088" = { }  # 6 instructions, built at 0x825F6BD8
+"0x826310A0" = { }  # 6 instructions, built at 0x825F6CB0
+"0x826310B8" = { }  # 4 instructions, built at 0x825F6D88
+"0x826310C8" = { }  # 4 instructions, built at 0x825F6E60
+"0x826310D8" = { }  # 4 instructions, built at 0x825F6F38
+"0x826310E8" = { }  # 1 instructions, pointer at 0x8208401C
+"0x82631120" = { }  # 4 instructions, built at 0x825F70E8
+"0x82631130" = { }  # 4 instructions, built at 0x825F71C0
+"0x82631140" = { }  # 4 instructions, built at 0x825F7298
+"0x82631150" = { }  # 6 instructions, built at 0x825F7370
+"0x82631168" = { }  # 6 instructions, built at 0x825F7448
+"0x82631180" = { }  # 4 instructions, built at 0x825F7520
+"0x82631190" = { }  # 4 instructions, built at 0x825F75F8
+"0x826311A0" = { }  # 1 instructions, pointer at 0x820844D4
+"0x826311E0" = { }  # 4 instructions, built at 0x825F77A8
+"0x826311F0" = { }  # 1 instructions, pointer at 0x8208496C
+"0x82631228" = { }  # 4 instructions, built at 0x825F7958
+"0x82631238" = { }  # 6 instructions, built at 0x825F7A30
+"0x82631250" = { }  # 4 instructions, built at 0x825F7B08
+"0x82631260" = { }  # 1 instructions, pointer at 0x82084DFC
+"0x82631298" = { }  # 4 instructions, built at 0x825F7CB8
+"0x826312A8" = { }  # 4 instructions, built at 0x825F7D90
+"0x82631380" = { }  # 6 instructions, built at 0x825F8018
+"0x82631398" = { }  # 6 instructions, built at 0x825F80F0
+"0x826313B0" = { }  # 4 instructions, built at 0x825F81C8
+"0x826313C0" = { }  # 4 instructions, built at 0x825F82A0
+"0x826313D0" = { }  # 4 instructions, built at 0x825F8378
+"0x826313E0" = { }  # 4 instructions, built at 0x825F8450
+"0x826313F0" = { }  # 4 instructions, built at 0x825F8528
+"0x82631400" = { }  # 1 instructions, pointer at 0x82085724
+"0x82631438" = { }  # 4 instructions, built at 0x825F86D8
+"0x82631448" = { }  # 4 instructions, built at 0x825F87B0
+"0x82631458" = { }  # 4 instructions, built at 0x825F8888
+"0x82631530" = { }  # 6 instructions, built at 0x825F8B10
+"0x82631548" = { }  # 6 instructions, built at 0x825F8BE8
+"0x82631560" = { }  # 4 instructions, built at 0x825F8CC0
+"0x82631570" = { }  # 4 instructions, built at 0x825F8D98
+"0x82631580" = { }  # 4 instructions, built at 0x825F8E70
+"0x82631590" = { }  # 4 instructions, built at 0x825F8F48
+"0x82631668" = { }  # 4 instructions, built at 0x825F91D0
+"0x82631678" = { }  # 4 instructions, built at 0x825F92A8
+"0x82631688" = { }  # 4 instructions, built at 0x825F9380
+"0x82631698" = { }  # 6 instructions, built at 0x825F9458
+"0x826316B0" = { }  # 4 instructions, built at 0x825F9530
+"0x826316C0" = { }  # 4 instructions, built at 0x825F9608
+"0x826316D0" = { }  # 4 instructions, built at 0x825F96E0
+"0x826316E0" = { }  # 4 instructions, built at 0x825F97B8
+"0x826316F0" = { }  # 4 instructions, built at 0x825F9890
+"0x82631700" = { }  # 4 instructions, built at 0x825F9968
+"0x82631710" = { }  # 4 instructions, built at 0x825F9A40
+"0x82631720" = { }  # 4 instructions, built at 0x825F9B18
+"0x82631730" = { }  # 4 instructions, built at 0x825F9BF0
+"0x82631740" = { }  # 4 instructions, built at 0x825F9CC8
+"0x82631750" = { }  # 4 instructions, built at 0x825F9DA0
+"0x82631760" = { }  # 4 instructions, built at 0x825F9E78
+"0x82631770" = { }  # 4 instructions, built at 0x825F9F50
+"0x82631780" = { }  # 4 instructions, built at 0x825FA028
+"0x82631790" = { }  # 4 instructions, built at 0x825FA100
+"0x826317A0" = { }  # 4 instructions, built at 0x825FA1D8
+"0x826317B0" = { }  # 4 instructions, built at 0x825FA2B0
+"0x826317C0" = { }  # 4 instructions, built at 0x825FA388
+"0x826317D0" = { }  # 4 instructions, built at 0x825FA460
+"0x826317E0" = { }  # 4 instructions, built at 0x825FA538
+"0x826317F0" = { }  # 4 instructions, built at 0x825FA610
+"0x82631800" = { }  # 4 instructions, built at 0x825FA6E8
+"0x82631810" = { }  # 4 instructions, built at 0x825FA7C0
+"0x82631820" = { }  # 4 instructions, built at 0x825FA898
+"0x82631830" = { }  # 4 instructions, built at 0x825FA970
+"0x82631840" = { }  # 4 instructions, built at 0x825FAA48
+"0x82631850" = { }  # 4 instructions, built at 0x825FAB20
+"0x82631860" = { }  # 1 instructions, pointer at 0x82088134
+"0x82631898" = { }  # 4 instructions, built at 0x825FACD0
+"0x826318A8" = { }  # 4 instructions, built at 0x825FADA8
+"0x826318B8" = { }  # 4 instructions, built at 0x825FAE80
+"0x826318C8" = { }  # 4 instructions, built at 0x825FAF58
+"0x826318D8" = { }  # 4 instructions, built at 0x825FB030
+"0x826318E8" = { }  # 4 instructions, built at 0x825FB108
+"0x826318F8" = { }  # 8 instructions, built at 0x825FB2B8
+"0x82631918" = { }  # 8 instructions, built at 0x825FB390
+"0x82631938" = { }  # 4 instructions, built at 0x825FB468
+"0x82631948" = { }  # 4 instructions, built at 0x825FB540
+"0x82631958" = { }  # 4 instructions, built at 0x825FB618
+"0x82631968" = { }  # 4 instructions, built at 0x825FB6F0
+"0x82631978" = { }  # 4 instructions, built at 0x825FB7C8
+"0x82631988" = { }  # 4 instructions, built at 0x825FB8A0
+"0x82631998" = { }  # 4 instructions, built at 0x825FB978
+"0x826319A8" = { }  # 4 instructions, built at 0x825FBA50
+"0x826319B8" = { }  # 4 instructions, built at 0x825FBB28
+"0x826319C8" = { }  # 4 instructions, built at 0x825FBC00
+"0x826319D8" = { }  # 4 instructions, built at 0x825FBCD8
+"0x826319E8" = { }  # 4 instructions, built at 0x825FBDB0
+"0x826319F8" = { }  # 4 instructions, built at 0x825FBE88
+"0x82631A08" = { }  # 4 instructions, built at 0x825FBF60
+"0x82631A18" = { }  # 4 instructions, built at 0x825FC038
+"0x82631A28" = { }  # 4 instructions, built at 0x825FC110
+"0x82631A38" = { }  # 4 instructions, built at 0x825FC1E8
+"0x82631A48" = { }  # 4 instructions, built at 0x825FC2C0
+"0x82631A58" = { }  # 4 instructions, built at 0x825FC398
+"0x82631A68" = { }  # 4 instructions, built at 0x825FC470
+"0x82631A78" = { }  # 6 instructions, built at 0x825FC548
+"0x82631A90" = { }  # 4 instructions, built at 0x825FC620
+"0x82631AA0" = { }  # 4 instructions, built at 0x825FC6F8
+"0x82631AB0" = { }  # 4 instructions, built at 0x825FC7D0
+"0x82631AC0" = { }  # 4 instructions, built at 0x825FC8A8
+"0x82631AD0" = { }  # 4 instructions, built at 0x825FC980
+"0x82631AE0" = { }  # 4 instructions, built at 0x825FCA58
+"0x82631AF0" = { }  # 4 instructions, built at 0x825FCB30
+"0x82631B00" = { }  # 4 instructions, built at 0x825FCC08
+"0x82631B10" = { }  # 6 instructions, built at 0x825FCCE0
+"0x82631B28" = { }  # 6 instructions, built at 0x825FCDB8
+"0x82631B40" = { }  # 4 instructions, built at 0x825FCE90
+"0x82631B50" = { }  # 4 instructions, built at 0x825FCF68
+"0x82631B60" = { }  # 4 instructions, built at 0x825FD040
+"0x82631B70" = { }  # 4 instructions, built at 0x825FD118
+"0x82631B80" = { }  # 4 instructions, built at 0x825FD1F0
+"0x82631B90" = { }  # 4 instructions, built at 0x825FD2C8
+"0x82631BA0" = { }  # 4 instructions, built at 0x825FD3A0
+"0x82631BB0" = { }  # 4 instructions, built at 0x825FD478
+"0x82631BC0" = { }  # 4 instructions, built at 0x825FD550
+"0x82631BD0" = { }  # 4 instructions, built at 0x825FD628
+"0x82631BE0" = { }  # 4 instructions, built at 0x825FD700
+"0x82631BF0" = { }  # 4 instructions, built at 0x825FD7D8
+"0x82631C00" = { }  # 4 instructions, built at 0x825FD8B0
+"0x82631C10" = { }  # 4 instructions, built at 0x825FD988
+"0x82631C20" = { }  # 1 instructions, pointer at 0x82089424
+"0x82631CA0" = { }  # 4 instructions, built at 0x825FDB38
+"0x82631CB0" = { }  # 6 instructions, built at 0x825FDC10
+"0x82631CC8" = { }  # 6 instructions, built at 0x825FDCE8
+"0x82631CE0" = { }  # 4 instructions, built at 0x825FDDC0
+"0x82631CF0" = { }  # 4 instructions, built at 0x825FDE98
+"0x82631D00" = { }  # 4 instructions, built at 0x825FDF70
+"0x82631D10" = { }  # 4 instructions, built at 0x825FE048
+"0x82631D20" = { }  # 4 instructions, built at 0x825FE120
+"0x82631D30" = { }  # 4 instructions, built at 0x825FE1F8
+"0x82631D40" = { }  # 4 instructions, built at 0x825FE2D0
+"0x82631D50" = { }  # 4 instructions, built at 0x825FE3A8
+"0x82631D60" = { }  # 4 instructions, built at 0x825FE480
+"0x82631D70" = { }  # 4 instructions, built at 0x825FE558
+"0x82631D80" = { }  # 4 instructions, built at 0x825FE630
+"0x82631D90" = { }  # 4 instructions, built at 0x825FE708
+"0x82631DA0" = { }  # 4 instructions, built at 0x825FE7E0
+"0x82631DB0" = { }  # 4 instructions, built at 0x825FE8B8
+"0x82631DC0" = { }  # 4 instructions, built at 0x825FE990
+"0x82631DD0" = { }  # 4 instructions, built at 0x825FEA68
+"0x82631DE0" = { }  # 4 instructions, built at 0x825FEB40
+"0x82631DF0" = { }  # 4 instructions, built at 0x825FEC18
+"0x82631E00" = { }  # 4 instructions, built at 0x825FECF0
+"0x82631E10" = { }  # 4 instructions, built at 0x825FEDC8
+"0x82631E20" = { }  # 1 instructions, pointer at 0x820897CC
+"0x82631F00" = { }  # 4 instructions, built at 0x825FEF78
+"0x82631F10" = { }  # 6 instructions, built at 0x825FF050
+"0x82631F28" = { }  # 6 instructions, built at 0x825FF128
+"0x82631F40" = { }  # 4 instructions, built at 0x825FF200
+"0x82631F50" = { }  # 4 instructions, built at 0x825FF2D8
+"0x82631F60" = { }  # 4 instructions, built at 0x825FF3B0
+"0x82631F70" = { }  # 4 instructions, built at 0x825FF488
+"0x82631F80" = { }  # 4 instructions, built at 0x825FF560
+"0x82631F90" = { }  # 4 instructions, built at 0x825FF638
+"0x82631FA0" = { }  # 4 instructions, built at 0x825FF710
+"0x82631FB0" = { }  # 4 instructions, built at 0x825FF7E8
+"0x82631FC0" = { }  # 4 instructions, built at 0x825FF8C0
+"0x82631FD0" = { }  # 4 instructions, built at 0x825FF998
+"0x82631FE0" = { }  # 4 instructions, built at 0x825FFA70
+"0x82631FF0" = { }  # 4 instructions, built at 0x825FFB48
+"0x82632000" = { }  # 4 instructions, built at 0x825FFC20
+"0x82632010" = { }  # 1 instructions, pointer at 0x82089D44
+"0x826320C0" = { }  # 4 instructions, built at 0x825FFDD0
+"0x826320D0" = { }  # 1 instructions, pointer at 0x8208A220
+"0x82632198" = { }  # 4 instructions, built at 0x825FFF80
+"0x826321A8" = { }  # 4 instructions, built at 0x82600058
+"0x826321B8" = { }  # 6 instructions, built at 0x82600130
+"0x826321D0" = { }  # 1 instructions, pointer at 0x8208A87C
+"0x82632298" = { }  # 1 instructions, pointer at 0x8208B890
+"0x82632328" = { }  # 6 instructions, built at 0x826003B8
+"0x82632340" = { }  # 4 instructions, built at 0x82600490
+"0x82632350" = { }  # 4 instructions, built at 0x82600568
+"0x82632360" = { }  # 4 instructions, built at 0x82600640
+"0x82632370" = { }  # 1 instructions, pointer at 0x8208BD8C
+"0x82632428" = { }  # 4 instructions, built at 0x826007F0
+"0x82632438" = { }  # 6 instructions, built at 0x826008C8
+"0x82632450" = { }  # 4 instructions, built at 0x826009A0
+"0x82632460" = { }  # 4 instructions, built at 0x82600A78
+"0x82632470" = { }  # 6 instructions, built at 0x82600B50
+"0x82632488" = { }  # 4 instructions, built at 0x825EADE8
+"0x82632498" = { }  # 4 instructions, built at 0x825EAEB4
+"0x826324A8" = { }  # 8 instructions, built at 0x825EAF80
+"0x826324F8" = { }  # 4 instructions, built at 0x825EBDD8
+"0x82632508" = { }  # 4 instructions, built at 0x825EBEA4
+"0x82632518" = { }  # 4 instructions, built at 0x825EC03C
+"0x82632528" = { }  # 4 instructions, built at 0x825EC108
+"0x82632548" = { }  # 4 instructions, built at 0x825EC2A0
+"0x82632558" = { }  # 4 instructions, built at 0x825EC36C
+"0x82632568" = { }  # 1 instructions, built at 0x825EC834
+"0x82632580" = { }  # 4 instructions, built at 0x825ECA98
+"0x82632590" = { }  # 4 instructions, built at 0x825ECB64
+"0x826325A0" = { }  # 8 instructions, built at 0x825ECCFC
+"0x826325C0" = { }  # 8 instructions, built at 0x825ECDC8
+"0x826325E0" = { }  # 4 instructions, built at 0x825ECE94
+"0x826325F0" = { }  # 4 instructions, built at 0x825ECF60
+"0x82632600" = { }  # 4 instructions, built at 0x825ED02C
+"0x82632610" = { }  # 4 instructions, built at 0x825ED0F8
+"0x82632620" = { }  # 4 instructions, built at 0x825ED1C4
+"0x82632630" = { }  # 4 instructions, built at 0x825ED290
+"0x82632640" = { }  # 4 instructions, built at 0x825ED35C
+"0x82632650" = { }  # 4 instructions, built at 0x825ED428
+"0x82632660" = { }  # 4 instructions, built at 0x825ED4F4
+"0x82632690" = { }  # 4 instructions, built at 0x825EDB54
+"0x826326A0" = { }  # 4 instructions, built at 0x825EDC20
+"0x826326B0" = { }  # 6 instructions, built at 0x825EE0E8
+"0x826326C8" = { }  # 6 instructions, built at 0x825EE1B4
+"0x826326E0" = { }  # 4 instructions, built at 0x825EE280
+"0x826326F0" = { }  # 4 instructions, built at 0x825EE34C
+"0x82632700" = { }  # 4 instructions, built at 0x825EE5B0
+"0x82632710" = { }  # 4 instructions, built at 0x825EE67C
+"0x82632720" = { }  # 4 instructions, built at 0x825EE748
+"0x82632730" = { }  # 4 instructions, built at 0x825EE8E0
+"0x82632740" = { }  # 4 instructions, built at 0x825EEC10
+"0x82632750" = { }  # 4 instructions, built at 0x825EEE74
+"0x82632760" = { }  # 6 instructions, built at 0x825EF408
+"0x82632778" = { }  # 4 instructions, built at 0x825EF4D4
+"0x82632788" = { }  # 4 instructions, built at 0x825EF66C
+"0x82632798" = { }  # 4 instructions, built at 0x825EF738
+"0x826327A8" = { }  # 4 instructions, built at 0x825EFC00
+"0x826327B8" = { }  # 4 instructions, built at 0x825EFCCC
+"0x826327C8" = { }  # 4 instructions, built at 0x825EFD98
+"0x826327D8" = { }  # 4 instructions, built at 0x825F032C
+"0x826327E8" = { }  # 4 instructions, built at 0x825F04C4
+"0x826327F8" = { }  # 1 instructions, built at 0x825F0590
+"0x82632838" = { }  # 5 instructions, built at 0x825F1184
+"0x82632860" = { }  # 6 instructions, built at 0x825F14B4
+"0x82632878" = { }  # 4 instructions, built at 0x825F1580
+"0x82632888" = { }  # 4 instructions, built at 0x825F1B14
+"0x82632898" = { }  # 1 instructions, built at 0x825F1E44
+"0x82633280" = { }  # 4 instructions, built at 0x82601A1C
+"0x82633290" = { }  # 4 instructions, built at 0x82600D50
+"0x826332A0" = { }  # 6 instructions, built at 0x82601080
+"0x826332B8" = { }  # 4 instructions, built at 0x8260114C
+"0x826332C8" = { }  # 1 instructions, built at 0x826012E4
+"0x826333B8" = { }  # 4 instructions, built at 0x82601CE8
+"0x826333C8" = { }  # 4 instructions, pointer at 0x8207C5E0
+"0x82637590" = { }  # 1 instructions, pointer at 0x82080158
+"0x8263BD80" = { }  # 12 instructions, pointer at 0x820838F0
+"0x8263BDB0" = { }  # 12 instructions, pointer at 0x8208389C
+"0x8263BEA0" = { }  # 12 instructions, pointer at 0x820838FC
+"0x8263BF70" = { }  # 12 instructions, pointer at 0x82083910
+"0x8263C070" = { }  # 29 instructions, pointer at 0x8208375C
+"0x8263D660" = { }  # 4 instructions, built at 0x825EC504
+"0x8263D670" = { }  # 18 instructions, built at 0x825EC5D0
+"0x8263D7E0" = { }  # 12 instructions, built at 0x825EE4E4
+"0x8263D810" = { }  # 23 instructions, built at 0x825EE814
+"0x8263F1A8" = { }  # 12 instructions, pointer at 0x820810FC (+2 more)
+"0x8263F1D8" = { }  # 16 instructions, pointer at 0x82081130
+"0x8263F830" = { }  # 9 instructions, pointer at 0x820816B8
+"0x82659840" = { }  # 3 instructions, built at 0x825F3278
+"0x8267FB00" = { }  # 4 instructions, built at 0x82669C10 (+1 more)
+"0x8267FB10" = { }  # 4 instructions, built at 0x82666FB8 (+1 more)
+"0x8267FB20" = { }  # 4 instructions, built at 0x82662B44
+"0x8267FB30" = { }  # 4 instructions, built at 0x82666920 (+1 more)
+"0x8267FB40" = { }  # 4 instructions, built at 0x8267136C
+"0x8267FB50" = { }  # 4 instructions, built at 0x82666840 (+1 more)
+"0x8267FB60" = { }  # 4 instructions, built at 0x82669AA8 (+1 more)
+"0x8267FB70" = { }  # 4 instructions, built at 0x8249A768 (+19 more)
+"0x8267FB80" = { }  # 4 instructions, built at 0x82669C90 (+1 more)
+"0x8267FB90" = { }  # 4 instructions, built at 0x82669BAC (+1 more)
+"0x82684E50" = { }  # 4 instructions, pointer at 0x82081C84 (+35 more)
+"0x826858B0" = { }  # 1 instructions, pointer at 0x820841AC
+"0x82685B80" = { }  # 10 instructions, pointer at 0x820850B8
+"0x82687220" = { }  # 1 instructions, pointer at 0x82096D30
+"0x826872D0" = { }  # 1 instructions, pointer at 0x82097A68
+"0x826873D0" = { }  # 4 instructions, built at 0x825E6C50
+"0x826873E0" = { }  # 4 instructions, built at 0x825E6D28
+"0x826873F0" = { }  # 4 instructions, built at 0x825E6E00
+"0x82687400" = { }  # 4 instructions, built at 0x825E6ED8
+"0x82687410" = { }  # 1 instructions, pointer at 0x820993E8
+"0x82687428" = { }  # 1 instructions, pointer at 0x820998E0
+"0x826874D8" = { }  # 4 instructions, built at 0x825E677C
+"0x826874E8" = { }  # 4 instructions, built at 0x825E6848
+"0x826874F8" = { }  # 4 instructions, built at 0x825E69E0
+"0x82687508" = { }  # 4 instructions, built at 0x825E6AAC
+"0x82687620" = { }  # 4 instructions, built at 0x825E70B8
+"0x82687630" = { }  # 19 in the gap, then the registered tail sub_8268767C, pointer at 0x8209A224 (+10 more)
+"0x826876A0" = { }  # 1 instructions, pointer at 0x8209B2B0
+"0x82687930" = { }  # 4 instructions, built at 0x825E7420
+"0x82687940" = { }  # 4 instructions, built at 0x825E74EC
+"0x82687950" = { }  # 4 instructions, built at 0x825E76C0
+"0x82687D98" = { }  # 4 instructions, built at 0x825E7CE4
+"0x82687DA8" = { }  # 4 instructions, built at 0x825E7B40
+"0x826880D8" = { }  # 4 instructions, built at 0x825E7FD8
+"0x826880E8" = { }  # 5 instructions, built at 0x825E80A4
+"0x826882D0" = { }  # 4 instructions, built at 0x825E8410
+"0x826882E0" = { }  # 4 instructions, built at 0x825E85E0
+"0x82688330" = { }  # 4 instructions, built at 0x825E887C
+"0x82688340" = { }  # 1 instructions, pointer at 0x82095CB4
+"0x82688388" = { }  # 4 instructions, built at 0x825E8A2C
+"0x82688398" = { }  # 4 instructions, pointer at 0x82095F48
+"0x82688690" = { }  # 4 instructions, built at 0x825E8FE0
+"0x826886A0" = { }  # 1 instructions, pointer at 0x8209C2C4
+"0x82688700" = { }  # 9 in the gap, then the registered tail sub_82688724, pointer at 0x8209D4E4
+"0x82688740" = { }  # 5 instructions, built at 0x825E934C
+"0x82688910" = { }  # 9 in the gap, then the registered tail sub_82688934, pointer at 0x8209C6AC
+"0x826E0A20" = { }  # 4 instructions, built at 0x826B69C0 (+1 more)
+"0x826E0A30" = { }  # 2 instructions, pointer at 0x8208D934 (+4 more)
+"0x826E7970" = { }  # 1 instructions, pointer at 0x820A7070
+"0x826E79D0" = { }  # 4 instructions, built at 0x8270C1A8
+"0x826E79E0" = { }  # 1 instructions, pointer at 0x820A7314
+"0x826E7A18" = { }  # 4 instructions, built at 0x8270C358
+"0x826E7A28" = { }  # 1 instructions, pointer at 0x820A7818
+"0x826E7A60" = { }  # 1 instructions, pointer at 0x820A7864
+"0x826E7A98" = { }  # 1 instructions, pointer at 0x820A7B0C
+"0x826E7AD8" = { }  # 1 instructions, pointer at 0x820A7DB4
+"0x826E7B28" = { }  # 1 instructions, pointer at 0x820A34CC
+"0x826E7BA8" = { }  # 4 instructions, built at 0x8270C898
+"0x826E7BB8" = { }  # 4 instructions, built at 0x8270C970
+"0x826E7BC8" = { }  # 4 instructions, built at 0x8270CA48
+"0x826E7BD8" = { }  # 1 instructions, pointer at 0x820A378C
+"0x826E7C18" = { }  # 1 instructions, pointer at 0x820A3834
+"0x826E7C50" = { }  # 4 instructions, built at 0x8270CCD0
+"0x826E7C60" = { }  # 1 instructions, pointer at 0x820A3D38
+"0x826E7C98" = { }  # 1 instructions, pointer at 0x820A3D84
+"0x826E7CD0" = { }  # 1 instructions, pointer at 0x820A402C
+"0x826E7D10" = { }  # 1 instructions, pointer at 0x820A42D4
+"0x826E7D60" = { }  # 1 instructions, pointer at 0x820A568C
+"0x826E7DA0" = { }  # 1 instructions, pointer at 0x820A5738
+"0x826E7E00" = { }  # 4 instructions, built at 0x8270D2E8
+"0x826E7E10" = { }  # 1 instructions, pointer at 0x820A59DC
+"0x826E7E48" = { }  # 4 instructions, built at 0x8270D498
+"0x826E7E58" = { }  # 1 instructions, pointer at 0x820A5EE0
+"0x826E7E90" = { }  # 1 instructions, pointer at 0x820A5F2C
+"0x826E7EC8" = { }  # 1 instructions, pointer at 0x820A61D4
+"0x826E7F08" = { }  # 1 instructions, pointer at 0x820A647C
+"0x8270D978" = { }  # 49 in the gap, then the registered tail sub_8270DA3C, pointer at 0x820A85AC (+2 more)
+"0x8271E308" = { }  # 2 instructions, pointer at 0x820E7F8C
+"0x8271E980" = { }  # 4 instructions, built at 0x82712814
+"0x8271E990" = { }  # 4 instructions, built at 0x82712670
+"0x8271E9A0" = { }  # 29 in the gap, then the registered tail sub_8271EA14, pointer at 0x820B2F1C
+"0x8271F520" = { }  # 29 in the gap, then the registered tail sub_8271F594, pointer at 0x820ACF8C
+"0x8271F630" = { }  # 29 in the gap, then the registered tail sub_8271F6A4, pointer at 0x820AEFD4 (+2 more)
+"0x8271FC40" = { }  # 2 instructions, pointer at 0x820B094C
+"0x8271FC48" = { }  # 29 in the gap, then the registered tail sub_8271FCBC, pointer at 0x820AD304
+"0x8271FD28" = { }  # 9 in the gap, then the registered tail sub_8271FD4C, pointer at 0x820C4AAC
+"0x82720160" = { }  # 39 in the gap, then the registered tail sub_827201FC, pointer at 0x820B1164 (+1 more)
+"0x827203F8" = { }  # 69 in the gap, then the registered tail sub_8272050C, pointer at 0x820E6CBC (+4 more)
+"0x82720588" = { }  # 4 instructions, built at 0x826FA298
+"0x82720598" = { }  # 6 instructions, built at 0x826FA370
+"0x827205B0" = { }  # 4 instructions, built at 0x826FA448
+"0x827205C0" = { }  # 1 instructions, pointer at 0x820E7280
+"0x82720998" = { }  # 4 instructions, built at 0x826FB630
+"0x82720CF0" = { }  # 4 instructions, built at 0x8271321C
+"0x82720F60" = { }  # 6 instructions, built at 0x826FC590
+"0x82720F78" = { }  # 29 in the gap, then the registered tail sub_82720FEC, pointer at 0x820B2564
+"0x827214F0" = { }  # 4 instructions, built at 0x82713578
+"0x82721500" = { }  # 4 instructions, built at 0x82713644
+"0x82721510" = { }  # 1 instructions, pointer at 0x820C4E74
+"0x82721550" = { }  # 1 instructions, pointer at 0x820C4F20
+"0x827215B0" = { }  # 4 instructions, built at 0x826FD2F8
+"0x827215C0" = { }  # 1 instructions, pointer at 0x820C51C4
+"0x827215F8" = { }  # 4 instructions, built at 0x826FD4A8
+"0x82721608" = { }  # 1 instructions, pointer at 0x820C56C8
+"0x82721640" = { }  # 1 instructions, pointer at 0x820C5714
+"0x82721678" = { }  # 1 instructions, pointer at 0x820C59BC
+"0x827216B8" = { }  # 1 instructions, pointer at 0x820C5C64
+"0x82721708" = { }  # 4 instructions, built at 0x826FD910
+"0x82721718" = { }  # 6 instructions, built at 0x826FD9E8
+"0x82721730" = { }  # 4 instructions, built at 0x826FDAC0
+"0x82721740" = { }  # 4 instructions, built at 0x826FDB98
+"0x82721750" = { }  # 4 instructions, built at 0x826FDC70
+"0x82721760" = { }  # 4 instructions, built at 0x826FDD48
+"0x82721770" = { }  # 4 instructions, built at 0x826FDE20
+"0x82721780" = { }  # 4 instructions, built at 0x826FDEF8
+"0x82721790" = { }  # 4 instructions, built at 0x826FDFD0
+"0x827217A0" = { }  # 6 instructions, built at 0x826FE0A8
+"0x827217B8" = { }  # 4 instructions, built at 0x826FE180
+"0x827217C8" = { }  # 4 instructions, built at 0x826FE288
+"0x827217D8" = { }  # 4 instructions, built at 0x826FE360
+"0x827217E8" = { }  # 4 instructions, built at 0x826FE438
+"0x827217F8" = { }  # 4 instructions, built at 0x826FE510
+"0x82721808" = { }  # 4 instructions, built at 0x826FE5E8
+"0x82721818" = { }  # 4 instructions, built at 0x826FE6C0
+"0x82721828" = { }  # 4 instructions, built at 0x826FE798
+"0x82721838" = { }  # 6 instructions, built at 0x826FE870
+"0x82721850" = { }  # 4 instructions, built at 0x826FE948
+"0x82721860" = { }  # 4 instructions, built at 0x826FEA50
+"0x82721870" = { }  # 4 instructions, built at 0x826FEB28
+"0x82721880" = { }  # 4 instructions, built at 0x826FEC00
+"0x82721890" = { }  # 4 instructions, built at 0x826FECD8
+"0x827218A0" = { }  # 4 instructions, built at 0x826FEDB0
+"0x827218B0" = { }  # 4 instructions, built at 0x826FEE88
+"0x827218C0" = { }  # 4 instructions, built at 0x826FEF60
+"0x827218D0" = { }  # 6 instructions, built at 0x826FF038
+"0x827218E8" = { }  # 4 instructions, built at 0x826FF110
+"0x827218F8" = { }  # 4 instructions, built at 0x826FF218
+"0x82721908" = { }  # 4 instructions, built at 0x826FF2F0
+"0x82721918" = { }  # 4 instructions, built at 0x826FF3C8
+"0x82721928" = { }  # 4 instructions, built at 0x826FF4A0
+"0x82721938" = { }  # 4 instructions, built at 0x826FF578
+"0x82721948" = { }  # 4 instructions, built at 0x826FF650
+"0x82721958" = { }  # 4 instructions, built at 0x826FF728
+"0x82721968" = { }  # 6 instructions, built at 0x826FF800
+"0x82721980" = { }  # 4 instructions, built at 0x826FF8D8
+"0x82721990" = { }  # 4 instructions, built at 0x826FF9E0
+"0x827219A0" = { }  # 4 instructions, built at 0x826FFAB8
+"0x827219B0" = { }  # 4 instructions, built at 0x826FFB90
+"0x827219C0" = { }  # 4 instructions, built at 0x826FFC68
+"0x827219D0" = { }  # 4 instructions, built at 0x826FFD40
+"0x827219E0" = { }  # 4 instructions, built at 0x826FFE18
+"0x827219F0" = { }  # 4 instructions, built at 0x826FFEF0
+"0x82721A00" = { }  # 6 instructions, built at 0x826FFFC8
+"0x82721A18" = { }  # 4 instructions, built at 0x827000A0
+"0x82721A28" = { }  # 4 instructions, built at 0x827001A8
+"0x82721A38" = { }  # 4 instructions, built at 0x82700280
+"0x82721A48" = { }  # 4 instructions, built at 0x82700358
+"0x82721A58" = { }  # 4 instructions, built at 0x82700430
+"0x82721A68" = { }  # 4 instructions, built at 0x82700508
+"0x82721A78" = { }  # 4 instructions, built at 0x827005E0
+"0x82721A88" = { }  # 4 instructions, built at 0x827006B8
+"0x82721A98" = { }  # 6 instructions, built at 0x82700790
+"0x82721AB0" = { }  # 4 instructions, built at 0x82700868
+"0x82721AC0" = { }  # 1 instructions, pointer at 0x820CAE14
+"0x82721B00" = { }  # 1 instructions, pointer at 0x820CAEC0
+"0x82721B60" = { }  # 4 instructions, built at 0x82700B20
+"0x82721B70" = { }  # 1 instructions, pointer at 0x820CB164
+"0x82721BA8" = { }  # 4 instructions, built at 0x82700CD0
+"0x82721BB8" = { }  # 1 instructions, pointer at 0x820CB668
+"0x82721BF0" = { }  # 1 instructions, pointer at 0x820CB6B4
+"0x82721C28" = { }  # 1 instructions, pointer at 0x820CB95C
+"0x82721C68" = { }  # 1 instructions, pointer at 0x820CBC04
+"0x82721CB8" = { }  # 4 instructions, built at 0x82701138
+"0x82721CC8" = { }  # 4 instructions, built at 0x82701210
+"0x82721CD8" = { }  # 4 instructions, built at 0x827012E8
+"0x82721CE8" = { }  # 4 instructions, built at 0x827013C0
+"0x82721CF8" = { }  # 4 instructions, built at 0x82701498
+"0x82721D08" = { }  # 4 instructions, built at 0x82701570
+"0x82721D18" = { }  # 4 instructions, built at 0x82701648
+"0x82721D28" = { }  # 6 instructions, built at 0x82701720
+"0x82721D40" = { }  # 4 instructions, built at 0x827017F8
+"0x82721D50" = { }  # 4 instructions, built at 0x82701900
+"0x82721D60" = { }  # 4 instructions, built at 0x827019D8
+"0x82721D70" = { }  # 4 instructions, built at 0x82701AB0
+"0x82721D80" = { }  # 4 instructions, built at 0x82701B88
+"0x82721D90" = { }  # 4 instructions, built at 0x82701C60
+"0x82721DA0" = { }  # 4 instructions, built at 0x82701D38
+"0x82721DB0" = { }  # 4 instructions, built at 0x82701E10
+"0x82721DC0" = { }  # 6 instructions, built at 0x82701EE8
+"0x82721DD8" = { }  # 4 instructions, built at 0x82701FC0
+"0x82721DE8" = { }  # 1 instructions, pointer at 0x820CF5CC
+"0x82721E28" = { }  # 1 instructions, pointer at 0x820CF678
+"0x82721E88" = { }  # 4 instructions, built at 0x82702278
+"0x82721E98" = { }  # 1 instructions, pointer at 0x820CF91C
+"0x82721ED0" = { }  # 4 instructions, built at 0x82702428
+"0x82721EE0" = { }  # 1 instructions, pointer at 0x820CFE20
+"0x82721F18" = { }  # 1 instructions, pointer at 0x820CFE6C
+"0x82721F50" = { }  # 1 instructions, pointer at 0x820D0114
+"0x82721F90" = { }  # 1 instructions, pointer at 0x820D03BC
+"0x82721FE0" = { }  # 1 instructions, pointer at 0x820D0DB4
+"0x82722020" = { }  # 1 instructions, pointer at 0x820D0E60
+"0x82722080" = { }  # 4 instructions, built at 0x82702A40
+"0x82722090" = { }  # 1 instructions, pointer at 0x820D1104
+"0x827220C8" = { }  # 4 instructions, built at 0x82702BF0
+"0x827220D8" = { }  # 1 instructions, pointer at 0x820D1608
+"0x82722110" = { }  # 1 instructions, pointer at 0x820D1654
+"0x82722148" = { }  # 1 instructions, pointer at 0x820D18FC
+"0x82722188" = { }  # 1 instructions, pointer at 0x820D1BA4
+"0x827221D8" = { }  # 4 instructions, built at 0x82703058
+"0x827221E8" = { }  # 4 instructions, built at 0x82703130
+"0x827221F8" = { }  # 4 instructions, built at 0x82703208
+"0x82722208" = { }  # 4 instructions, built at 0x827032E0
+"0x82722218" = { }  # 4 instructions, built at 0x827033B8
+"0x82722228" = { }  # 4 instructions, built at 0x82703490
+"0x82722238" = { }  # 4 instructions, built at 0x82703568
+"0x82722248" = { }  # 6 instructions, built at 0x82703640
+"0x82722260" = { }  # 4 instructions, built at 0x82703718
+"0x82722270" = { }  # 4 instructions, built at 0x82703820
+"0x82722280" = { }  # 4 instructions, built at 0x827038F8
+"0x82722290" = { }  # 4 instructions, built at 0x827039D0
+"0x827222A0" = { }  # 4 instructions, built at 0x82703AA8
+"0x827222B0" = { }  # 4 instructions, built at 0x82703B80
+"0x827222C0" = { }  # 4 instructions, built at 0x82703C58
+"0x827222D0" = { }  # 4 instructions, built at 0x82703D30
+"0x827222E0" = { }  # 6 instructions, built at 0x82703E08
+"0x827222F8" = { }  # 4 instructions, built at 0x82703EE0
+"0x82722308" = { }  # 4 instructions, built at 0x82703FE8
+"0x82722318" = { }  # 4 instructions, built at 0x827040C0
+"0x82722328" = { }  # 4 instructions, built at 0x82704198
+"0x82722338" = { }  # 4 instructions, built at 0x82704270
+"0x82722348" = { }  # 4 instructions, built at 0x82704348
+"0x82722358" = { }  # 4 instructions, built at 0x82704420
+"0x82722368" = { }  # 4 instructions, built at 0x827044F8
+"0x82722378" = { }  # 6 instructions, built at 0x827045D0
+"0x82722390" = { }  # 4 instructions, built at 0x827046A8
+"0x827223A0" = { }  # 1 instructions, pointer at 0x820D402C
+"0x827223E0" = { }  # 1 instructions, pointer at 0x820D40D8
+"0x82722440" = { }  # 4 instructions, built at 0x82704960
+"0x82722450" = { }  # 1 instructions, pointer at 0x820D437C
+"0x82722488" = { }  # 4 instructions, built at 0x82704B10
+"0x82722498" = { }  # 1 instructions, pointer at 0x820D4880
+"0x827224D0" = { }  # 1 instructions, pointer at 0x820D48CC
+"0x82722508" = { }  # 1 instructions, pointer at 0x820D4B74
+"0x82722548" = { }  # 1 instructions, pointer at 0x820D4E1C
+"0x82722598" = { }  # 189 in the gap, then the registered tail sub_8272288C, pointer at 0x820E8E4C (+2 more)
+"0x82722968" = { }  # 4 instructions, built at 0x82705050
+"0x82722978" = { }  # 4 instructions, built at 0x82705158
+"0x82722988" = { }  # 4 instructions, built at 0x82705230
+"0x82722998" = { }  # 4 instructions, built at 0x82705308
+"0x827229A8" = { }  # 4 instructions, built at 0x827053E0
+"0x827229B8" = { }  # 4 instructions, built at 0x827054B8
+"0x827229C8" = { }  # 4 instructions, built at 0x82705590
+"0x827229D8" = { }  # 4 instructions, built at 0x82705668
+"0x827229E8" = { }  # 6 instructions, built at 0x82705740
+"0x82722A00" = { }  # 4 instructions, built at 0x82705818
+"0x82722A10" = { }  # 4 instructions, built at 0x82705920
+"0x82722A20" = { }  # 4 instructions, built at 0x827059F8
+"0x82722A30" = { }  # 4 instructions, built at 0x82705AD0
+"0x82722A40" = { }  # 4 instructions, built at 0x82705BA8
+"0x82722A50" = { }  # 4 instructions, built at 0x82705C80
+"0x82722A60" = { }  # 4 instructions, built at 0x82705D58
+"0x82722A70" = { }  # 4 instructions, built at 0x82705E30
+"0x82722A80" = { }  # 6 instructions, built at 0x82705F08
+"0x82722A98" = { }  # 4 instructions, built at 0x82705FE0
+"0x82722AA8" = { }  # 1 instructions, pointer at 0x820BC37C
+"0x82722AE8" = { }  # 1 instructions, pointer at 0x820BC428
+"0x82722B48" = { }  # 4 instructions, built at 0x82706298
+"0x82722B58" = { }  # 1 instructions, pointer at 0x820BC6CC
+"0x82722B90" = { }  # 4 instructions, built at 0x82706448
+"0x82722BA0" = { }  # 1 instructions, pointer at 0x820BCBD0
+"0x82722BD8" = { }  # 1 instructions, pointer at 0x820BCC1C
+"0x82722C10" = { }  # 1 instructions, pointer at 0x820BCEC4
+"0x82722C50" = { }  # 1 instructions, pointer at 0x820BD16C
+"0x82722CA0" = { }  # 1 instructions, pointer at 0x820D6D54
+"0x82722CE0" = { }  # 1 instructions, pointer at 0x820D6E00
+"0x82722D40" = { }  # 4 instructions, built at 0x82706A60
+"0x82722D50" = { }  # 1 instructions, pointer at 0x820D70A4
+"0x82722D88" = { }  # 4 instructions, built at 0x82706C10
+"0x82722D98" = { }  # 1 instructions, pointer at 0x820D75A8
+"0x82722DD0" = { }  # 1 instructions, pointer at 0x820D75F4
+"0x82722E08" = { }  # 1 instructions, pointer at 0x820D789C
+"0x82722E48" = { }  # 1 instructions, pointer at 0x820D7B44
+"0x82722E98" = { }  # 1 instructions, pointer at 0x820D853C
+"0x82722ED8" = { }  # 1 instructions, pointer at 0x820D85E8
+"0x82722F38" = { }  # 4 instructions, built at 0x82707228
+"0x82722F48" = { }  # 1 instructions, pointer at 0x820D888C
+"0x82722F80" = { }  # 4 instructions, built at 0x827073D8
+"0x82722F90" = { }  # 1 instructions, pointer at 0x820D8D90
+"0x82722FC8" = { }  # 1 instructions, pointer at 0x820D8DDC
+"0x82723000" = { }  # 1 instructions, pointer at 0x820D9084
+"0x82723040" = { }  # 1 instructions, pointer at 0x820D932C
+"0x82723090" = { }  # 4 instructions, built at 0x82707840
+"0x827230A0" = { }  # 4 instructions, built at 0x82707918
+"0x827230B0" = { }  # 4 instructions, built at 0x827079F0
+"0x827230C0" = { }  # 4 instructions, built at 0x82707AC8
+"0x827230D0" = { }  # 4 instructions, built at 0x82707BA0
+"0x827230E0" = { }  # 4 instructions, built at 0x82707C78
+"0x827230F0" = { }  # 4 instructions, built at 0x82707D50
+"0x82723100" = { }  # 6 instructions, built at 0x82707E28
+"0x82723118" = { }  # 4 instructions, built at 0x82707F00
+"0x82723128" = { }  # 1 instructions, pointer at 0x820D9D24
+"0x82723168" = { }  # 1 instructions, pointer at 0x820D9DD0
+"0x827231C8" = { }  # 4 instructions, built at 0x827081B8
+"0x827231D8" = { }  # 1 instructions, pointer at 0x820DA074
+"0x82723210" = { }  # 4 instructions, built at 0x82708368
+"0x82723220" = { }  # 1 instructions, pointer at 0x820DA578
+"0x82723258" = { }  # 1 instructions, pointer at 0x820DA5C4
+"0x82723290" = { }  # 1 instructions, pointer at 0x820DA86C
+"0x827232D0" = { }  # 1 instructions, pointer at 0x820DAB14
+"0x82723320" = { }  # 1 instructions, pointer at 0x820BF0A4
+"0x82723360" = { }  # 1 instructions, pointer at 0x820BF150
+"0x827233C0" = { }  # 4 instructions, built at 0x82708980
+"0x827233D0" = { }  # 1 instructions, pointer at 0x820BF3F4
+"0x82723408" = { }  # 4 instructions, built at 0x82708B30
+"0x82723418" = { }  # 1 instructions, pointer at 0x820BF8F8
+"0x82723450" = { }  # 1 instructions, pointer at 0x820BF944
+"0x82723488" = { }  # 1 instructions, pointer at 0x820BFBEC
+"0x827234C8" = { }  # 1 instructions, pointer at 0x820BFE94
+"0x82723518" = { }  # 6 instructions, built at 0x82708F98
+"0x82723530" = { }  # 4 instructions, built at 0x82709070
+"0x82723540" = { }  # 4 instructions, built at 0x82709148
+"0x82723550" = { }  # 4 instructions, built at 0x82709220
+"0x82723560" = { }  # 4 instructions, built at 0x827092F8
+"0x82723570" = { }  # 4 instructions, built at 0x827093D0
+"0x82723580" = { }  # 4 instructions, built at 0x827094A8
+"0x82723590" = { }  # 4 instructions, built at 0x82709580
+"0x827235A0" = { }  # 4 instructions, built at 0x82709658
+"0x827235B0" = { }  # 6 instructions, built at 0x82709730
+"0x827235C8" = { }  # 4 instructions, built at 0x82709808
+"0x827235D8" = { }  # 4 instructions, built at 0x82709910
+"0x827235E8" = { }  # 4 instructions, built at 0x827099E8
+"0x827235F8" = { }  # 4 instructions, built at 0x82709AC0
+"0x82723608" = { }  # 4 instructions, built at 0x82709B98
+"0x82723618" = { }  # 4 instructions, built at 0x82709C70
+"0x82723628" = { }  # 4 instructions, built at 0x82709D48
+"0x82723638" = { }  # 4 instructions, built at 0x82709E20
+"0x82723648" = { }  # 6 instructions, built at 0x82709EF8
+"0x82723660" = { }  # 4 instructions, built at 0x82709FD0
+"0x82723670" = { }  # 5 instructions, pointer at 0x820C1DB4
+"0x827236E0" = { }  # 4 instructions, built at 0x82713C20
+"0x827236F0" = { }  # 4 instructions, built at 0x82713CF8
+"0x82723700" = { }  # 4 instructions, built at 0x82713DD0
+"0x82723710" = { }  # 1 instructions, pointer at 0x820C2074
+"0x82723750" = { }  # 1 instructions, pointer at 0x820C211C
+"0x82723788" = { }  # 4 instructions, built at 0x82714058
+"0x82723798" = { }  # 1 instructions, pointer at 0x820C2620
+"0x827237D0" = { }  # 1 instructions, pointer at 0x820C266C
+"0x82723808" = { }  # 1 instructions, pointer at 0x820C2914
+"0x82723848" = { }  # 1 instructions, pointer at 0x820C2BBC
+"0x82723898" = { }  # 4 instructions, built at 0x827139B0
+"0x827238A8" = { }  # 6 instructions, built at 0x82713A7C
+"0x827238C0" = { }  # 1 instructions, pointer at 0x820DCA4C
+"0x82723900" = { }  # 1 instructions, pointer at 0x820DCAF8
+"0x82723960" = { }  # 4 instructions, built at 0x8270A288
+"0x82723970" = { }  # 1 instructions, pointer at 0x820DCD9C
+"0x827239A8" = { }  # 4 instructions, built at 0x8270A438
+"0x827239B8" = { }  # 1 instructions, pointer at 0x820DD2A0
+"0x827239F0" = { }  # 1 instructions, pointer at 0x820DD2EC
+"0x82723A28" = { }  # 1 instructions, pointer at 0x820DD594
+"0x82723A68" = { }  # 1 instructions, pointer at 0x820DD83C
+"0x82723AB8" = { }  # 1 instructions, pointer at 0x820C35B4
+"0x82723AF8" = { }  # 1 instructions, pointer at 0x820C3660
+"0x82723B58" = { }  # 4 instructions, built at 0x8270AA50
+"0x82723B68" = { }  # 1 instructions, pointer at 0x820C3904
+"0x82723BA0" = { }  # 4 instructions, built at 0x8270AC00
+"0x82723BB0" = { }  # 1 instructions, pointer at 0x820C3E08
+"0x82723BE8" = { }  # 1 instructions, pointer at 0x820C3E54
+"0x82723C20" = { }  # 1 instructions, pointer at 0x820C40FC
+"0x82723C60" = { }  # 1 instructions, pointer at 0x820C43A4
+"0x82723CB0" = { }  # 1 instructions, pointer at 0x820DE234
+"0x82723CF0" = { }  # 1 instructions, pointer at 0x820DE2E0
+"0x82723D50" = { }  # 4 instructions, built at 0x8270B218
+"0x82723D60" = { }  # 1 instructions, pointer at 0x820DE584
+"0x82723D98" = { }  # 4 instructions, built at 0x8270B3C8
+"0x82723DA8" = { }  # 1 instructions, pointer at 0x820DEA88
+"0x82723DE0" = { }  # 1 instructions, pointer at 0x820DEAD4
+"0x82723E18" = { }  # 1 instructions, pointer at 0x820DED7C
+"0x82723E58" = { }  # 1 instructions, pointer at 0x820DF024
+"0x82723EE8" = { }  # 1 instructions, pointer at 0x820DF820
+"0x82723F48" = { }  # 4 instructions, built at 0x8270B9E0
+"0x82723F58" = { }  # 1 instructions, pointer at 0x820DFAC4
+"0x82723F90" = { }  # 4 instructions, built at 0x8270BB90
+"0x82723FA0" = { }  # 1 instructions, pointer at 0x820DFFC8
+"0x82723FD8" = { }  # 1 instructions, pointer at 0x820E0014
+"0x82724010" = { }  # 1 instructions, pointer at 0x820E02BC
+"0x82724050" = { }  # 1 instructions, pointer at 0x820E0564
+"0x8272E440" = { }  # 13 instructions, built at 0x826FBA68
+"0x8275AB70" = { }  # 2 instructions, pointer at 0x820E6F1C (+4 more)
+"0x8275AB78" = { }  # 2 instructions, pointer at 0x820E6F24 (+4 more)
+"0x8275AB80" = { }  # 2 instructions, pointer at 0x820E6F20 (+4 more)
+"0x8275AB88" = { }  # 2 instructions, pointer at 0x820F6DA0
+"0x8275C918" = { }  # 4 instructions, built at 0x826E8F88
+"0x8275C928" = { }  # 4 instructions, built at 0x826E9570
+"0x8275C938" = { }  # 4 instructions, built at 0x826E9648
+"0x8275C948" = { }  # 4 instructions, built at 0x826E9C30
+"0x8275C958" = { }  # 4 instructions, built at 0x826E9D08
+"0x8275C968" = { }  # 4 instructions, built at 0x826EA2F0
+"0x8275C978" = { }  # 4 instructions, built at 0x826EA3C8
+"0x8275C988" = { }  # 2 instructions, pointer at 0x820F0BA0
+"0x8275C9A0" = { }  # 4 instructions, built at 0x826EAA88
+"0x8275C9B0" = { }  # 1 instructions, pointer at 0x820F0BE4
+"0x8275C9C8" = { }  # 4 instructions, built at 0x826EB148
+"0x8275C9D8" = { }  # 4 instructions, built at 0x826EB730
+"0x8275C9E8" = { }  # 4 instructions, built at 0x826EB808
+"0x8275C9F8" = { }  # 2 instructions, pointer at 0x820F10F8
+"0x8275CA10" = { }  # 4 instructions, built at 0x826EBEC8
+"0x8275CA20" = { }  # 6 instructions, built at 0x826EC3D8
+"0x8275CA38" = { }  # 4 instructions, built at 0x826EC4B0
+"0x8275CA48" = { }  # 4 instructions, built at 0x826EC660
+"0x8275CA58" = { }  # 4 instructions, built at 0x826EC738
+"0x8275CA68" = { }  # 6 instructions, built at 0x826ECC48
+"0x8275CA80" = { }  # 4 instructions, built at 0x826ECD20
+"0x8275CA90" = { }  # 4 instructions, built at 0x826ECED0
+"0x8275CAA0" = { }  # 4 instructions, built at 0x826ECFA8
+"0x8275CAB0" = { }  # 6 instructions, built at 0x826ED4B8
+"0x8275CAC8" = { }  # 6 instructions, built at 0x826ED590
+"0x8275CAE0" = { }  # 4 instructions, built at 0x826ED668
+"0x8275CAF0" = { }  # 4 instructions, built at 0x826ED818
+"0x8275CB00" = { }  # 4 instructions, built at 0x826ED8F0
+"0x8275CB10" = { }  # 6 instructions, built at 0x826EDE00
+"0x8275CB28" = { }  # 4 instructions, built at 0x826EDED8
+"0x8275CB38" = { }  # 4 instructions, built at 0x826EE088
+"0x8275CB48" = { }  # 4 instructions, built at 0x826EE160
+"0x8275CB58" = { }  # 4 instructions, built at 0x826EE748
+"0x8275CB68" = { }  # 4 instructions, built at 0x826EE820
+"0x8275CB78" = { }  # 4 instructions, built at 0x826EEE08
+"0x8275CB88" = { }  # 4 instructions, built at 0x826EEEE0
+"0x8275CB98" = { }  # 4 instructions, built at 0x826EF3F0
+"0x8275CBA8" = { }  # 4 instructions, built at 0x826EF5A0
+"0x8275CBB8" = { }  # 4 instructions, built at 0x826EF678
+"0x8275CBC8" = { }  # 2 instructions, pointer at 0x820F2284
+"0x8275CBE8" = { }  # 4 instructions, built at 0x826F3260
+"0x8275CBF8" = { }  # 4 instructions, built at 0x826F3AD0
+"0x8275CC08" = { }  # 4 instructions, built at 0x826F4190
+"0x8275CC18" = { }  # 4 instructions, built at 0x826F4928
+"0x8275CC28" = { }  # 4 instructions, built at 0x826F50C0
+"0x8275CC38" = { }  # 4 instructions, built at 0x826F5858
+"0x8275CC48" = { }  # 4 instructions, built at 0x826F5FF0
+"0x8275CC58" = { }  # 4 instructions, built at 0x826F6788
+"0x8275CC68" = { }  # 4 instructions, built at 0x826F6F20
+"0x8275CC78" = { }  # 4 instructions, built at 0x826F76B8
+"0x8275CC88" = { }  # 4 instructions, built at 0x826F7E50
+"0x8275CC98" = { }  # 29 in the gap, then the registered tail sub_8275CD0C, pointer at 0x820ED94C
+"0x8275CD48" = { }  # 1 instructions, built at 0x8270E2DC
+"0x8275CD60" = { }  # 4 instructions, built at 0x8270E474
+"0x8275CD70" = { }  # 4 instructions, built at 0x8270E540
+"0x8275CD80" = { }  # 1 instructions, built at 0x8270E60C
+"0x8275CD98" = { }  # 1 instructions, built at 0x8270E7A4
+"0x8275CED0" = { }  # 4 instructions, built at 0x826F8540
+"0x8275CEE0" = { }  # 6 instructions, built at 0x826F8618
+"0x8275CEF8" = { }  # 4 instructions, built at 0x826F86F0
+"0x8275D6A8" = { }  # 4 instructions, built at 0x8270F430
+"0x8275D6B8" = { }  # 4 instructions, built at 0x8270EB60
+"0x8275D6C8" = { }  # 6 instructions, built at 0x8270EDC4
+"0x8275D6E0" = { }  # 4 instructions, built at 0x8270EE90
+"0x8275D6F0" = { }  # 29 in the gap, then the registered tail sub_8275D764, pointer at 0x820EDA5C (+3 more)
+"0x8275DA10" = { }  # 4 instructions, built at 0x8270F538
+"0x8275DA20" = { }  # 29 in the gap, then the registered tail sub_8275DA94, pointer at 0x820EE4FC (+2 more)
+"0x8275DC30" = { }  # 4 instructions, built at 0x826F8A80
+"0x8275DC40" = { }  # 4 instructions, built at 0x826F8B58
+"0x8275DC50" = { }  # 4 instructions, built at 0x826F8C30
+"0x8275DC60" = { }  # 4 instructions, built at 0x826F8D08
+"0x8275DC70" = { }  # 4 instructions, built at 0x826F8DE0
+"0x8275DC80" = { }  # 29 in the gap, then the registered tail sub_8275DCF4, pointer at 0x820ED3EC
+"0x8275DD30" = { }  # 4 instructions, built at 0x8270FAFC
+"0x8275DF00" = { }  # 4 instructions, built at 0x8270FCC4
+"0x8275DF10" = { }  # 29 in the gap, then the registered tail sub_8275DF84, pointer at 0x820EF60C (+6 more)
+"0x8275E428" = { }  # 4 instructions, built at 0x827115EC
+"0x8275E438" = { }  # 6 instructions, built at 0x827116C4
+"0x8275E450" = { }  # 4 instructions, built at 0x8271179C
+"0x8275E460" = { }  # 1 instructions, pointer at 0x820F5798
+"0x8275E4E0" = { }  # 6 instructions, built at 0x82710128
+"0x8275E4F8" = { }  # 6 instructions, built at 0x82710788
+"0x8275E510" = { }  # 6 instructions, built at 0x82710854
+"0x8275E528" = { }  # 4 instructions, built at 0x82710DE8
+"0x8275E538" = { }  # 4 instructions, built at 0x82710EB4
+"0x8275E548" = { }  # 4 instructions, built at 0x82710F80
+"0x8275E558" = { }  # 4 instructions, built at 0x8271137C
+"0x8275E698" = { }  # 4 instructions, built at 0x82711E4C
+"0x8275E6A8" = { }  # 6 instructions, built at 0x82711F18
+"0x8275E6C0" = { }  # 6 instructions, built at 0x82711FE4
+"0x8275E6D8" = { }  # 69 in the gap, then the registered tail sub_8275E7EC, pointer at 0x820F5EB4 (+4 more)
+"0x8275E868" = { }  # 4 instructions, built at 0x826F90C8
+"0x8275E878" = { }  # 6 instructions, built at 0x826F91A0
+"0x8275E890" = { }  # 4 instructions, built at 0x826F9278
+"0x8275E8A0" = { }  # 1 instructions, pointer at 0x820F6DD8
+"0x8275F640" = { }  # 15 instructions, built at 0x826E8490
+"0x8275F830" = { }  # 15 instructions, built at 0x826E89A0
+"0x8275FAA0" = { }  # 15 instructions, built at 0x826E9210
+"0x8275FD00" = { }  # 15 instructions, built at 0x826E98D0
+"0x8275FEF0" = { }  # 15 instructions, built at 0x826E9F90
+"0x827600E0" = { }  # 15 instructions, built at 0x826EA650
+"0x827602D0" = { }  # 15 instructions, built at 0x826EAD10
+"0x827604C0" = { }  # 15 instructions, built at 0x826EB3D0
+"0x827606B0" = { }  # 15 instructions, built at 0x826EBA90
+"0x827608A0" = { }  # 15 instructions, built at 0x826EC150
+"0x82760B00" = { }  # 15 instructions, built at 0x826EC9C0
+"0x82760CF0" = { }  # 15 instructions, built at 0x826ED230
+"0x82760F50" = { }  # 15 instructions, built at 0x826EDB78
+"0x827611D0" = { }  # 15 instructions, built at 0x826EE3E8
+"0x827613C0" = { }  # 15 instructions, built at 0x826EEAA8
+"0x82761638" = { }  # 15 instructions, built at 0x826EF168
+"0x827619E8" = { }  # 15 instructions, built at 0x826EF900
+"0x82761BD0" = { }  # 15 instructions, built at 0x826EFE10
+"0x82761DD0" = { }  # 15 instructions, built at 0x826F0170
+"0x82762048" = { }  # 15 instructions, built at 0x826F0680
+"0x827622F8" = { }  # 15 instructions, built at 0x826F0C68
+"0x827624A8" = { }  # 15 instructions, built at 0x826F10A0
+"0x82762720" = { }  # 15 instructions, built at 0x826F15B0
+"0x82762998" = { }  # 15 instructions, built at 0x826F1AC0
+"0x82762B88" = { }  # 15 instructions, built at 0x826F1FD0
+"0x82762E38" = { }  # 15 instructions, built at 0x826F25B8
+"0x82763278" = { }  # 15 instructions, built at 0x826F2C78
+"0x82763470" = { }  # 15 instructions, built at 0x826F3410
+"0x827636C8" = { }  # 13 instructions, built at 0x826F3920
+"0x82763930" = { }  # 15 instructions, built at 0x826F4340
+"0x82763BF8" = { }  # 15 instructions, built at 0x826F4AD8
+"0x82763EA0" = { }  # 15 instructions, built at 0x826F5270
+"0x82764108" = { }  # 15 instructions, built at 0x826F5A08
+"0x82764370" = { }  # 15 instructions, built at 0x826F61A0
+"0x827645D8" = { }  # 15 instructions, built at 0x826F6938
+"0x82764910" = { }  # 15 instructions, built at 0x826F70D0
+"0x82764B78" = { }  # 15 instructions, built at 0x826F7868
+"0x82764D70" = { }  # 15 instructions, built at 0x826F8000
+"0x82767DE0" = { }  # 12 instructions, pointer at 0x820E8714 (+8 more)
+"0x82767E10" = { }  # 24 instructions, pointer at 0x820E8510 (+1 more)
+"0x82768728" = { }  # 9 instructions, pointer at 0x820E84EC (+4 more)
+"0x8276E4E8" = { }  # 15 instructions, built at 0x827101F4
+"0x82770628" = { }  # 13 instructions, built at 0x82711CB4
+"0x827717E8" = { }  # 1 instructions, pointer at 0x820F0140
+"0x82772050" = { }  # 1 instructions, pointer at 0x820F1DC0
+"0x827720C8" = { }  # 1 instructions, pointer at 0x820F1F88
+"0x82772258" = { }  # 1 instructions, pointer at 0x820F2150
+"0x82772428" = { }  # 1 instructions, pointer at 0x820F2318
+"0x82772700" = { }  # 1 instructions, pointer at 0x820F24E0
+"0x82772840" = { }  # 1 instructions, pointer at 0x820F26A8
+"0x82772980" = { }  # 1 instructions, pointer at 0x820F2870
+"0x82772C58" = { }  # 1 instructions, pointer at 0x820F2A38
+"0x82772CD0" = { }  # 1 instructions, pointer at 0x820F2C00
+"0x827A0930" = { }  # 4 instructions, built at 0x82787DC8 (+1 more)
+"0x827A0940" = { }  # 3 instructions, built at 0x82788948 (+1 more)
+"0x827A4948" = { }  # 12 instructions, pointer at 0x820F9B10
+"0x827A4B68" = { }  # 13 instructions, pointer at 0x820F9AE4
+"0x827A4C40" = { }  # 12 instructions, pointer at 0x820F9AB8
+"0x827A4C70" = { }  # 12 instructions, pointer at 0x820F9AE8
+"0x827A4CA0" = { }  # 12 instructions, pointer at 0x820F9B78
+"0x827A4CD0" = { }  # 12 instructions, pointer at 0x820F9A74
+"0x827A4D00" = { }  # 13 instructions, pointer at 0x820F9A88
+"0x827A4E00" = { }  # 12 instructions, pointer at 0x820F9A0C
+"0x827A4E30" = { }  # 20 instructions, pointer at 0x820F9A18
+"0x827A4E80" = { }  # 20 instructions, pointer at 0x820F9A20
+"0x827A4ED0" = { }  # 12 instructions, pointer at 0x820F9A24
+"0x827A4F00" = { }  # 12 instructions, pointer at 0x820F9A30
+"0x827A4F30" = { }  # 13 instructions, pointer at 0x820F9A34
+"0x827A4FD0" = { }  # 20 instructions, pointer at 0x820F9B4C
+"0x827A5020" = { }  # 20 instructions, pointer at 0x820F9B58
+"0x827A5070" = { }  # 12 instructions, pointer at 0x820F9B74
+"0x827A50A0" = { }  # 12 instructions, pointer at 0x820F9ABC
+"0x827A50D0" = { }  # 12 instructions, pointer at 0x820F9AC0
+"0x827A5100" = { }  # 12 instructions, pointer at 0x820F9AC4
+"0x827A5130" = { }  # 12 instructions, pointer at 0x820F9AD0
+"0x827A5160" = { }  # 12 instructions, pointer at 0x820F9AD4
+"0x827A5190" = { }  # 12 instructions, pointer at 0x820F9AD8
+"0x827A51C0" = { }  # 12 instructions, pointer at 0x820F9A3C
+"0x827A51F0" = { }  # 12 instructions, pointer at 0x820F9A48
+"0x827A5220" = { }  # 12 instructions, pointer at 0x820F9A54
+"0x827A5250" = { }  # 12 instructions, pointer at 0x820F9A68
+"0x827A5280" = { }  # 12 instructions, pointer at 0x820F9B64
+"0x827A5330" = { }  # 13 instructions, pointer at 0x820F99D4
+"0x827A53D0" = { }  # 12 instructions, pointer at 0x820F99E0
+"0x827A5400" = { }  # 20 instructions, pointer at 0x820F999C
+"0x827A5450" = { }  # 20 instructions, pointer at 0x820F99A0
+"0x827A54A0" = { }  # 20 instructions, pointer at 0x820F99A4
+"0x827A54F0" = { }  # 20 instructions, pointer at 0x820F99A8
+"0x827A5540" = { }  # 20 instructions, pointer at 0x820F99B0
+"0x827A5590" = { }  # 12 instructions, pointer at 0x820F99B4
+"0x827A55C0" = { }  # 12 instructions, pointer at 0x820F9AEC
+"0x827A55F0" = { }  # 12 instructions, pointer at 0x820F9AF8
+"0x827A5620" = { }  # 12 instructions, pointer at 0x820F9AFC
+"0x827AC830" = { }  # 6 instructions, built at 0x827AD178
+"0x827AC848" = { }  # 4 instructions, built at 0x827AD250
+"0x827AC858" = { }  # 4 instructions, built at 0x827AD328
+"0x827AC868" = { }  # 4 instructions, built at 0x827AD400
+"0x827AC878" = { }  # 1 instructions, pointer at 0x820FD864
+"0x827AC938" = { }  # 4 instructions, built at 0x827AD5B0
+"0x827AC948" = { }  # 6 instructions, built at 0x827AD688
+"0x827AC960" = { }  # 4 instructions, built at 0x827AD760
+"0x827AC970" = { }  # 4 instructions, built at 0x827AD838
+"0x827AC980" = { }  # 6 instructions, built at 0x827AD910
+"0x827ACA48" = { }  # 4 instructions, built at 0x827ADAC0
+"0x827ACA58" = { }  # 1 instructions, pointer at 0x820FDD3C
+"0x827ACB30" = { }  # 4 instructions, built at 0x827ADC70
+"0x827ACB40" = { }  # 6 instructions, built at 0x827ADD48
+"0x827ACB58" = { }  # 4 instructions, built at 0x827ADE20
+"0x827ACB68" = { }  # 4 instructions, built at 0x827ADEF8
+"0x827ACC38" = { }  # 6 instructions, built at 0x827AE0A8
+"0x827ACC50" = { }  # 4 instructions, built at 0x827AE180
+"0x827ACC60" = { }  # 4 instructions, built at 0x827AE258
+"0x827ACC70" = { }  # 4 instructions, built at 0x827AE330
+"0x827ACC80" = { }  # 4 instructions, built at 0x827AE408
+"0x827ACC90" = { }  # 4 instructions, built at 0x827AE4E0
+"0x827ACD38" = { }  # 1 instructions, pointer at 0x820FA9F4
+"0x827ACD78" = { }  # 1 instructions, pointer at 0x820FAC54
+"0x827ACDD0" = { }  # 1 instructions, pointer at 0x820FB114
+"0x827ACE00" = { }  # 1 instructions, pointer at 0x820FB374
+"0x827ACE30" = { }  # 2 instructions, pointer at 0x820FB80C
+"0x827BD460" = { }  # 8 instructions, pointer at 0x82101058
+"0x827BD480" = { }  # 8 instructions, pointer at 0x8210105C
+"0x827BD4A0" = { }  # 8 instructions, pointer at 0x82101060
+"0x827BD4C0" = { }  # 5 instructions, pointer at 0x82101064 (+1 more)
+"0x827BD510" = { }  # 5 instructions, pointer at 0x82101070 (+1 more)
+"0x827E2568" = { }  # 2 instructions, pointer at 0x8211D208
+"0x827E33F0" = { }  # 8 instructions, built at 0x82820958
+"0x827E4AD8" = { }  # 1 instructions, pointer at 0x8210B260
+"0x827E5738" = { }  # 9 in the gap, then the registered tail sub_827E575C, sub_827E5764, pointer at 0x821271B8
+"0x827F00F0" = { }  # 17 instructions, pointer at 0x821210D4
+"0x827FA0D8" = { }  # 5 instructions, pointer at 0x8210FDB0
+"0x827FD0A8" = { }  # 4 instructions, pointer at 0x82122454
+"0x827FD0B8" = { }  # 6 in the gap, then the registered tail sub_827FD0D0, pointer at 0x82122468
+"0x8285BA30" = { }  # 3 instructions, pointer at 0x82110EB0 (+6 more)
+"0x8285FD40" = { }  # 2 instructions, pointer at 0x82118A20
+"0x82871C88" = { }  # 6 instructions, pointer at 0x8212CD00
+"0x8287CBB8" = { }  # 18 in the gap, then the registered tail sub_8287CC00, pointer at 0x82132540
+"0x8289AD08" = { }  # 11 instructions, pointer at 0x8213E454
+"0x8289FF10" = { }  # 2 instructions, pointer at 0x821D8400
+"0x828A1EE8" = { }  # 7 instructions, pointer at 0x8341C9FC
+"0x828AC918" = { }  # 11 instructions, pointer at 0x8341CE80
+"0x82903550" = { }  # 7 instructions, pointer at 0x820FF30C (+2 more)
+"0x82903C10" = { }  # 6 instructions, pointer at 0x82108010
+"0x829479C8" = { }  # 2 instructions, pointer at 0x82114690 (+60 more)
+"0x829DE378" = { }  # 2 instructions, pointer at 0x8215DB20
+"0x82A0CE30" = { }  # 11 instructions, pointer at 0x82123A24 (+2 more)
+"0x82A8A860" = { }  # 9 instructions, pointer at 0x8218E684
+"0x82A8A900" = { }  # 8 instructions, pointer at 0x8218D648
+"0x82A8A920" = { }  # 9 instructions, pointer at 0x8218D788
+"0x82A8A970" = { }  # 5 instructions, pointer at 0x8218DA04
+"0x82A8AAD0" = { }  # 5 instructions, pointer at 0x8218CD88
+"0x82A8AD48" = { }  # 8 instructions, pointer at 0x82190C28
+"0x82A8AD68" = { }  # 9 instructions, pointer at 0x821914E4
+"0x82A8AEA8" = { }  # 5 instructions, pointer at 0x82191264
+"0x82A8AEE0" = { }  # 9 instructions, pointer at 0x82190864
+"0x82A8BE10" = { }  # 2 instructions, pointer at 0x821A10B8
+"0x82A90338" = { }  # 8 instructions, pointer at 0x821A4128
+"0x82A90B30" = { }  # 81 instructions, pointer at 0x821A4DA8
+"0x82A90C80" = { }  # 1 instructions, pointer at 0x821A4D8C
+"0x82A99268" = { }  # 23 in the gap, then the registered tail sub_82A992C4, pointer at 0x821BC2C8
+"0x82AF5358" = { }  # 2 instructions, pointer at 0x8218A588
+"0x82AF7D90" = { }  # 2 instructions, pointer at 0x8218A724
+"0x82AFBD58" = { }  # 2 instructions, pointer at 0x82192D98
+"0x82B1C508" = { }  # 3 instructions, pointer at 0x82113698 (+5 more)
+"0x82B1CD68" = { }  # 1 instructions, pointer at 0x821AC898
+"0x82B320D0" = { }  # 7 instructions, pointer at 0x821A70F8
+"0x82B79758" = { }  # 9 instructions, pointer at 0x821B6C50
+"0x82B79A70" = { }  # 10 instructions, pointer at 0x821B6920 (+7 more)
+"0x82B7A340" = { }  # 9 instructions, pointer at 0x821B32AC
+"0x82B7ACB8" = { }  # 9 instructions, pointer at 0x821B6BB0
+"0x82B7AE20" = { }  # 4 instructions, pointer at 0x821B494C
+"0x82B7AEB8" = { }  # 4 instructions, pointer at 0x821B2CEC
+"0x82B7AEC8" = { }  # 1 instructions, pointer at 0x821B2D08
+"0x82B7AF20" = { }  # 4 instructions, pointer at 0x821B2E54
+"0x82B7AFB8" = { }  # 4 instructions, pointer at 0x821B2FBC
+"0x82B7AFC8" = { }  # 2 instructions, pointer at 0x821B2FF8
+"0x82B7AFF0" = { }  # 4 instructions, pointer at 0x821B3124
+"0x82B7C118" = { }  # 2 instructions, pointer at 0x821086E8 (+73 more)
+"0x82B7C190" = { }  # 2 instructions, pointer at 0x821ADE20
+"0x82B7C1A8" = { }  # 4 instructions, pointer at 0x821ADF4C
+"0x82B7C1B8" = { }  # 2 instructions, pointer at 0x82120D50
+"0x82B7C8B8" = { }  # 2 instructions, pointer at 0x821B1C88
+"0x82B7CD10" = { }  # 1 instructions, pointer at 0x821B468C
+"0x82B7CD30" = { }  # 1 instructions, pointer at 0x821B4694
+"0x82B7CD58" = { }  # 1 instructions, pointer at 0x821B223C
+"0x82B7CD80" = { }  # 1 instructions, pointer at 0x821B20C4
+"0x82B7D338" = { }  # 2 instructions, pointer at 0x821B0BA8
+"0x82B7D510" = { }  # 2 instructions, pointer at 0x821AED9C
+"0x82B7DB10" = { }  # 1 instructions, pointer at 0x821B03FC
+"0x82B7E610" = { }  # 2 instructions, pointer at 0x821AD880
+"0x82B7E628" = { }  # 4 instructions, pointer at 0x821AD9B0
+"0x82B7E638" = { }  # 2 instructions, pointer at 0x821B3430
+"0x82B7F160" = { }  # 2 instructions, pointer at 0x821B2A10
+"0x82B88CD0" = { }  # 18 instructions, pointer at 0x82115390 (+1 more)
+"0x82BE6290" = { }  # 4 instructions, pointer at 0x821BA5E4
+"0x82BE6328" = { }  # 4 instructions, pointer at 0x821B771C
+"0x82BE6338" = { }  # 2 instructions, pointer at 0x821BA620
+"0x82BE6370" = { }  # 4 instructions, pointer at 0x821BA74C
+"0x82BE6608" = { }  # 4 instructions, pointer at 0x821B7884
+"0x82C13FD0" = { }  # 2 instructions, pointer at 0x821C5CB8
+"0x82C15838" = { }  # 7 instructions, pointer at 0x821BEDAC
+"0x82C21358" = { }  # 16 instructions, pointer at 0x821C544C
+"0x82D66740" = { }  # 6 instructions, pointer at 0x821E7CCC (+1 more)
+"0x82D68C10" = { }  # 1 instructions, pointer at 0x82115CF4 (+2 more)
+"0x82D69568" = { }  # 6 instructions, pointer at 0x821E8DC8 (+1 more)
+"0x82DBA560" = { }  # 1 instructions, pointer at 0x821F1E20
+"0x82DBDE40" = { }  # 10 in the gap, then the registered tail sub_82DBDE68, pointer at 0x8211139C (+19 more)
+"0x82E93B60" = { }  # 12 instructions, pointer at 0x82038420
+"0x82E93BF0" = { }  # 12 instructions, pointer at 0x82038540
+"0x82E93C20" = { }  # 11 instructions, pointer at 0x821FE554
+"0x82E958E8" = { }  # 12 instructions, pointer at 0x821FEBC4
+"0x82E95918" = { }  # 20 instructions, pointer at 0x821FEBD0
+"0x82E95968" = { }  # 20 instructions, pointer at 0x821FEBD8
+"0x82E959B8" = { }  # 12 instructions, pointer at 0x821FEBDC
+"0x82E959E8" = { }  # 12 instructions, pointer at 0x821FEBE8
+"0x82E95A18" = { }  # 12 instructions, pointer at 0x821FEBF4
+"0x82E95A48" = { }  # 12 instructions, pointer at 0x821FEC00
+"0x82E95A78" = { }  # 18 instructions, built at 0x82E95E08
+"0x82ED22C8" = { }  # 5 instructions, pointer at 0x821A7E78 (+3 more)
+"0x82EFADC0" = { }  # 2 instructions, pointer at 0x8220931C
+"0x82F6A0E8" = { }  # 4 instructions, pointer at 0x8220FDA8 (+2 more)
+"0x82F6A2B8" = { }  # 10 instructions, pointer at 0x8220FF6C (+2 more)
+"0x82F6A2E0" = { }  # 10 instructions, pointer at 0x8220FF70 (+2 more)
+"0x82F6A308" = { }  # 10 instructions, pointer at 0x8220FF74 (+2 more)
+"0x82F6A330" = { }  # 10 instructions, pointer at 0x8220FF78 (+2 more)
+"0x82F6A758" = { }  # 8 instructions, pointer at 0x8220FFAC (+1 more)
+"0x82F6A778" = { }  # 1 instructions, pointer at 0x8220FDC0 (+1 more)
+"0x82F6A790" = { }  # 4 instructions, built at 0x82F738C4
+"0x82F6A7A0" = { }  # 4 instructions, built at 0x82F7410C
+"0x82F6A7B0" = { }  # 4 instructions, built at 0x82F73BC4
+"0x82F6A7C0" = { }  # 4 instructions, built at 0x82F739A4
+"0x82F6A7D0" = { }  # 4 instructions, built at 0x82F736FC
+"0x82F6A7E0" = { }  # 4 instructions, built at 0x82F73C14
+"0x82F6A7F0" = { }  # 4 instructions, built at 0x82F739F4
+"0x82F6A800" = { }  # 4 instructions, built at 0x82F7374C
+"0x82F6A810" = { }  # 4 instructions, built at 0x82F73C64
+"0x82FC01E8" = { }  # 28 in the gap, then the registered tail sub_82FC0258, pointer at 0x8223150C (+2 more)
+"0x830A1928" = { }  # 6 in the gap, then the registered tail sub_830A1940, pointer at 0x8223BCF8
+"0x830D0E48" = { }  # 4 instructions, pointer at 0x8224021C (+1 more)
+"0x830EC868" = { }  # 6 instructions, pointer at 0x82248370
+"0x830F1010" = { }  # 5 instructions, pointer at 0x8220BE10 (+12 more)
+"0x830F48E8" = { }  # 2 instructions, pointer at 0x822486F4 (+1 more)
+"0x830F4900" = { }  # 2 instructions, pointer at 0x822486F0
+"0x830F4930" = { }  # 2 instructions, pointer at 0x82248730 (+1 more)
+"0x830F4938" = { }  # 2 instructions, pointer at 0x82248700
+"0x830F5978" = { }  # 2 instructions, pointer at 0x822486E0 (+1 more)
+"0x830F6BD8" = { }  # 2 instructions, pointer at 0x82248808
+"0x830F6BF0" = { }  # 2 instructions, pointer at 0x822487F0
+"0x830F6C08" = { }  # 2 instructions, pointer at 0x822486FC (+1 more)
+"0x830F6C10" = { }  # 2 instructions, pointer at 0x822486D4 (+1 more)
+"0x830F6C18" = { }  # 2 instructions, pointer at 0x822487F8
+"0x830F90B8" = { }  # 9 in the gap, then the registered tail sub_830F90DC, pointer at 0x822484C0 (+4 more)
+"0x830F9100" = { }  # 7 in the gap, then the registered tail sub_830F911C, pointer at 0x822484B4 (+4 more)
+"0x830FCFA0" = { }  # 2 instructions, pointer at 0x82248308 (+7 more)
+"0x83120448" = { }  # 6 in the gap, then the registered tail sub_83120460, pointer at 0x8224B0A8 (+6 more)
+"0x83147298" = {share_registers = true }  # 175 instructions, built at 0x83147284
+"0x8318BEDC" = {share_registers = true }  # 29 instructions, built at 0x8318BEC8
+"0x8318CBF8" = { }  # 5 in the gap, then the registered tail sub_8318CC0C, pointer at 0x8224D624 (+2 more)
+"0x831F1D48" = { }  # 13 instructions, built at 0x831F262C
+"0x831F2328" = { }  # 4 instructions, built at 0x831F36C4
+"0x831F2338" = { }  # 10 instructions, built at 0x831F36DC
+"0x831FD5A8" = { }  # 3 instructions, pointer at 0x82259748
+"0x831FD608" = { }  # 3 instructions, pointer at 0x82259768
+"0x831FD638" = { }  # 3 instructions, pointer at 0x82259778
+"0x831FD658" = { }  # 2 instructions, pointer at 0x8225979C
+"0x831FD660" = { }  # 2 instructions, pointer at 0x822597A0
+"0x831FD668" = { }  # 2 instructions, pointer at 0x822597A4
+"0x831FD670" = { }  # 4 instructions, pointer at 0x822597A8
+"0x831FD680" = { }  # 4 instructions, pointer at 0x822597AC
+"0x831FD690" = { }  # 4 instructions, pointer at 0x822597B0
+"0x831FD6A0" = { }  # 4 instructions, pointer at 0x822597B4
+"0x831FD6B0" = { }  # 4 instructions, pointer at 0x822597B8
+"0x831FD6C0" = { }  # 4 instructions, pointer at 0x822597BC
+"0x831FD6D0" = { }  # 4 instructions, pointer at 0x822597C0
+"0x831FD6E0" = { }  # 4 instructions, pointer at 0x822597C4
+"0x831FD6F0" = { }  # 5 instructions, pointer at 0x822597C8
+"0x831FD730" = { }  # 2 instructions, pointer at 0x822597DC
+"0x831FD738" = { }  # 2 instructions, pointer at 0x822597E0
+"0x831FD740" = { }  # 2 instructions, pointer at 0x822597E4
+"0x831FD748" = { }  # 1 instructions, pointer at 0x822597E8
+"0x831FD770" = { }  # 3 instructions, pointer at 0x822597FC
+"0x831FD7C0" = { }  # 6 instructions, pointer at 0x8225980C
+"0x831FD7D8" = { }  # 8 instructions, pointer at 0x82259810
+"0x831FD810" = { }  # 5 instructions, pointer at 0x82259818
+"0x831FD840" = { }  # 6 instructions, pointer at 0x82259820
+"0x831FD858" = { }  # 6 instructions, pointer at 0x82259824
+"0x831FD870" = { }  # 7 instructions, pointer at 0x82259828
+"0x831FD8A8" = { }  # 5 instructions, pointer at 0x82259830
+"0x831FD970" = { }  # 6 instructions, pointer at 0x82259848
+"0x832436E0" = { }  # 2 instructions, pointer at 0x8225FBC8
+"0x83259138" = { }  # 3 instructions, pointer at 0x8226099C (+9 more)
+"0x832611A8" = { }  # 9 instructions, pointer at 0x82265350
+"0x832616A8" = { }  # 2 instructions, pointer at 0x82265514
+"0x832616B0" = { }  # 7 instructions, pointer at 0x82265328
+"0x83261BB8" = { }  # 2 instructions, pointer at 0x82265524
+"0x83261BC0" = { }  # 2 instructions, pointer at 0x82265528
+"0x8329F400" = { }  # 5 instructions, pointer at 0x82268AB4 (+10 more)
+"0x832D92D0" = { }  # 10 instructions, pointer at 0x8226B210
+"0x832D9330" = { }  # 10 instructions, pointer at 0x8226B218
+"0x832DE030" = { }  # 10 instructions, pointer at 0x8226B7F0
+"0x832DE220" = { }  # 5 instructions, pointer at 0x8226B7C8
+"0x832E04D0" = { }  # 8 instructions, pointer at 0x8226BA98
+"0x832E04F0" = { }  # 13 instructions, pointer at 0x8226BA9C
+"0x832E0640" = { }  # 12 instructions, pointer at 0x8226BAB4
+"0x832E0670" = { }  # 12 instructions, pointer at 0x8226BAB8
+"0x832E06A0" = { }  # 5 instructions, pointer at 0x8226BA18
+"0x83344EF8" = { }  # 10 instructions, pointer at 0x8226CA78
+"0x8335F200" = { }  # 2 instructions, pointer at 0x8226D228
+"0x8335F208" = { }  # 2 instructions, pointer at 0x8226D22C
+"0x8335F210" = { }  # 2 instructions, pointer at 0x8226D230
+"0x8335F218" = { }  # 2 instructions, pointer at 0x821ACACC (+7 more)
+
+# Bourne (2026-11-13): register sharing for codegen_flavor.toml trial B (non_volatile_as_local etc.): the MSVC
+# funclets the generator did not find in the exception tables (tools/non_argument_audit.py --with-option: entry
+# `addi rX,r12,-N`) and the fragments tools/read_before_write.py found (no prologue, parent registers read).
+"0x823156A0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82315804" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82315B68" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82315BC0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82315EB0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82316200" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82316578" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823165A0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231700C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82317098" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823170C0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231717C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823171A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823171CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823171F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823172AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231736C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231741C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823174D4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82317584" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82317634" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823176EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823177D4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823178A8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823178D0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823178FC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82317924" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82317B34" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82317B5C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82317F6C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82318044" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823187C8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231890C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82318934" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823189D0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82318A68" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82318D14" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82318E58" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82318EE4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823193CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823193F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231956C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319594" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823195F8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319690" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823196B8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823197CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823197F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823198B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823198DC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319904" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823199B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823199DC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319ADC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319B04" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319B2C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319BF8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319C9C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82319CC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A0C0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A0E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A2E4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A30C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A36C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A394" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A3BC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A420" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A448" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A554" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A57C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A5A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A5CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A6F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A71C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A744" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A76C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A794" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231A7BC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231AB58" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231AB80" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231AD48" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231AE14" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231AEAC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231AF10" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B020" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B140" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B168" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B1AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B294" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B2BC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B300" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B3E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B4FC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B524" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B54C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B768" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B790" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B7B8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B7E0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B808" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B830" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B858" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B880" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B8A8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B8D0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B8F8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231B920" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BA5C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BA84" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BAAC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BAD4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BAFC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BB24" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BB4C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BB74" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BB9C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BBC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BBEC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BC14" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BD6C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BD94" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BDBC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BDE4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BE0C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BE34" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BE5C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BE84" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BEAC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BF8C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BFB4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231BFDC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C094" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C170" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C198" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C214" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C23C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C264" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C304" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C32C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C354" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C37C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C3A8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C3D0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C3F8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C484" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C4AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C4D8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C57C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C5A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C5D0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C5FC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C628" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C654" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C67C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C6A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231C6CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CB00" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CB28" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CB50" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CBD8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CC00" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CC28" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CD94" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CDBC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CDE4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CE0C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CE34" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CE5C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CEA0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CF10" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CF38" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231CF60" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D00C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D0A8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D62C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D654" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D67C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D6A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D6CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D6F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D71C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D760" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D788" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D7B0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D7D8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D8B8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D8E0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D908" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231D9EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DA14" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DA3C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DA64" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DB74" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DC18" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DC40" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DC68" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DC90" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DCBC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DD44" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DD6C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DD98" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231DDC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E3C4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E3EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E414" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E43C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E464" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E48C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E4B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E4DC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E5C0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E5E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E614" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E6CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E6F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E720" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E818" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E840" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E868" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E890" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E974" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231E99C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EA34" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EA5C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EE64" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EE8C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EEB4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EEDC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EF04" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EF2C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EF54" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EF7C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EFA4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EFCC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231EFF4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F01C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F0A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F0CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F0F8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F158" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F1EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F214" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F2A0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F2C8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F434" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F45C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F484" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F4AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F4D4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F4FC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F524" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F54C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F5C0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F5E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F648" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F670" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F6D0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F730" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F790" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F7B8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F860" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F888" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F8B0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F8D8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F904" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F92C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F958" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231F9F0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231FA18" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231FA44" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231FA70" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231FA9C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231FAC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8231FBA0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823207B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823207DC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320804" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8232082C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320854" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8232087C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823208A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823208CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823208F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320938" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320960" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320988" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823209B0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823209F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320A1C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320A44" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320A6C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320A94" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320ABC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320AE4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320B0C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320B34" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320B5C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320B84" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320BAC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320BD4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320BFC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320C24" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320C4C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320C74" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320C9C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320CC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320CEC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320D14" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320D3C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320D64" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320FC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82320FEC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82321014" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8232103C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823210C0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823210E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82321114" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8232113C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823211D8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82321200" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82321228" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823212AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x823212D4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82321300" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82324F1C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82324F44" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82325204" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x8232522C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82325A9C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82325ABC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82348808" = { share_registers = true }  # Bourne diet (2026-11-13): fragment (reads the parent registers)
+"0x8237A828" = { share_registers = true }  # Bourne diet (2026-11-13): fragment (reads the parent registers)
+"0x823F4B48" = { share_registers = true }  # Bourne diet (2026-11-13): fragment (reads the parent registers)
+"0x823F9FD8" = { share_registers = true }  # Bourne diet (2026-11-13): fragment (reads the parent registers)
+"0x82404A28" = { share_registers = true }  # Bourne diet (2026-11-13): fragment (reads the parent registers)
+"0x827A66E4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A6710" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A6854" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A687C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A8588" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A85B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A85E0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A90A0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A90CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A90F8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A92B0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A92D8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A93B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A9490" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A961C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A9644" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A9670" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827A97AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA128" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA150" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA17C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA1A8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA1D4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA200" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA22C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA258" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA284" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA2B0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA2EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA328" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA354" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA390" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA3CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA3F8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA424" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA460" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA49C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA4C8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA4F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA530" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA55C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA588" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA5B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA5E0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA60C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA638" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA664" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA690" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA6BC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA6E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA714" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA740" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA76C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA798" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA7C4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA7F0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA81C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA848" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA874" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA8A0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AA8CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB3A0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB3C8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB414" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB460" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB4AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB4F8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB544" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB590" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB5DC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB608" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB644" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB680" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB6AC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB6E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB724" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB750" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB77C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB7B8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB7F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB820" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB84C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB888" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB8B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB8E0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB90C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB938" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB964" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB990" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB9BC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AB9E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABA14" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABA40" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABA6C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABA98" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABAC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABAF0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABB1C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABB48" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABB74" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABBA0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABBCC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABBF8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABC24" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABC50" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827ABC8C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AC2B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AC2DC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AC304" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AC32C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AC354" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AC37C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x827AC3A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA5BF4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA5C6C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA5D2C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA5F9C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA6158" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA61EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA6214" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA634C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA6374" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA7978" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA7FC4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA80B8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA80F0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA81E0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA8210" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA85EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA860C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA8B4C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA8B78" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA8C84" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA8CA4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA91E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EA9208" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAD6D4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAD6F4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAD94C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAD96C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EADC1C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EADC3C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EADDE0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAE13C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAE15C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAE3A4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAE3C4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAE5EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAE60C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAF8C8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAF8E8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAFA60" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EAFA80" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EB13D8" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EB3940" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EB3960" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EB3ACC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EB3AEC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EB4F34" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EB4F54" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBAD54" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBAD74" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBAFA0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBAFC0" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBB2CC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBB2EC" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBB46C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBB48C" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBB6C4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBB6E4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBD008" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBD028" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBD264" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EBD284" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EC0360" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x82EC0380" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x831FC194" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x831FC1B4" = { share_registers = true }  # Bourne diet (2026-11-13): EH funclet (r12 = owner frame)
+"0x831FCC30" = { share_registers = true }  # Bourne diet (2026-11-13): fragment (reads the parent registers)
