@@ -6,9 +6,14 @@ body:
     id: what
     attributes:
       label: What happened
-      description: What you saw and where in the game. Add a screenshot or video if you can.
+      description: What you saw and where in the game.
     validations:
       required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or video
+      description: Drag a screenshot or a short video here. For a graphics problem it helps the most.
   - type: dropdown
     id: settings
     attributes:
