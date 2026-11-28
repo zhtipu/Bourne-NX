@@ -17,14 +17,45 @@ body:
       description: |
         Drag a screenshot or a short video here. For a graphics problem it helps the most.
         On the Switch, press the Capture button; the pictures are in Album, or on the SD card in `/Nintendo/Album/`.
-  - type: dropdown
-    id: settings
+  - type: markdown
     attributes:
-      label: Graphics settings
-      description: The ones you chose in NX Porting Kit before building the NSP.
+      value: "**Graphics settings**: the ones you chose in NX Porting Kit before building the NSP. Leave a setting at None if you don't know."
+  - type: dropdown
+    id: handheld_resolution
+    attributes:
+      label: Handheld resolution
       options:
-        - Recommended (unchanged)
-        - I changed some (say which in the log box below)
+        - 360p, upscaled (recommended)
+        - 540p, upscaled
+        - 720p
+  - type: dropdown
+    id: docked_resolution
+    attributes:
+      label: TV resolution
+      options:
+        - 720p (recommended)
+        - 1080p
+  - type: dropdown
+    id: anti_aliasing
+    attributes:
+      label: Anti-aliasing
+      options:
+        - On (recommended)
+        - "Off"
+  - type: dropdown
+    id: shadows
+    attributes:
+      label: Shadows
+      options:
+        - Full size (recommended)
+        - Half size
+  - type: dropdown
+    id: effects
+    attributes:
+      label: Game effects
+      options:
+        - Performance (recommended)
+        - Original
   - type: dropdown
     id: mode
     attributes:
