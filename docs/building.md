@@ -77,3 +77,21 @@ pwsh -File tools/build_switch.ps1
 
 Output: `out/nx/bourne.nro`, staged with a `bourne.toml` in `out/sdcard/switch/bourne-nx/`. Copy that folder to the SD
 card and put the game's files in its `game_root/`.
+
+## 7. Release build (what NX Porting Kit uses)
+
+The release NRO carries no translated game shader: the player's own NSP brings them. From `port/`, after step 5:
+
+```powershell
+python tools/bourne_dump_shaders.py --assets ../extracted --out out/static_dump --captures out/no_captures
+python tools/renut_release_shaders.py --glsl out/deko3d_shaders/glsl_opt --cache out/renut_switch/shader_cache_switch.cpp `
+  --out out/renut_switch_release --static-dump out/static_dump
+cmake -S . -B out/nx-release -G Ninja -DCMAKE_BUILD_TYPE=Release <the toolchain options of tools/build_switch.ps1> `
+  -DBOURNE_RENUT_RELEASE_SHADERS=ON
+cmake --build out/nx-release
+```
+
+The few shaders the game makes while it runs (not found in its packages) are built into the NRO; the others are made
+on the player's PC by [bourne-nx-installer](https://github.com/zhtipu/bourne-nx-installer). The NSP's loader is
+`nsp/loader` (based on nx-hbloader) built with `make DEFINES=-DLOADER_FROM_ROMFS=1`; in an NSP the NRO reads the game data,
+the shaders, the precompiled shader cache and the chosen settings from the NSP itself (`port/src/bourne_nsp.cpp`).

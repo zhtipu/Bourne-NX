@@ -17,6 +17,11 @@ if(REXGLUE_PLATFORM_SWITCH)
     add_link_options(-mearly-ra=none)
 endif()
 
+# No build machine paths in the binaries (__FILE__ in the SDK's log macros, debug info): the folder that holds the
+# project and its SDK is cut from every source path.
+get_filename_component(_bourne_src_root "${CMAKE_SOURCE_DIR}/../.." ABSOLUTE)
+add_compile_options("-ffile-prefix-map=${_bourne_src_root}/=")
+
 include(generated/rexglue.cmake)
 
 # The function table (one function of about 80,000 registrar calls, run once at start): devkitA64 GCC at -O2 was still
@@ -30,7 +35,7 @@ endif()
 set(BOURNE_SDK_SRC "${CMAKE_CURRENT_SOURCE_DIR}/../tools/sa2-nx/sdk" CACHE PATH "sa2-nx SDK source tree (headers)")
 
 set(BOURNE_SOURCES src/main.cpp src/bourne_compat.cpp src/bourne_crash.cpp src/bourne_graphics.cpp
-    src/bourne_switch.cpp src/bourne_timing.cpp src/bourne_culling.cpp src/bourne_codegen_checks.cpp src/bourne_xgraphics.cpp src/bourne_native_d3d.cpp)
+    src/bourne_switch.cpp src/bourne_timing.cpp src/bourne_culling.cpp src/bourne_codegen_checks.cpp src/bourne_xgraphics.cpp src/bourne_native_d3d.cpp src/bourne_nsp.cpp)
 
 if(WIN32)
     add_executable(bourne WIN32 ${BOURNE_SOURCES})

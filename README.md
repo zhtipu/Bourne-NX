@@ -4,46 +4,47 @@
 
 A native Nintendo Switch port of Robert Ludlum's The Bourne Conspiracy (Xbox 360, 2008), made by static
 recompilation: the game's PowerPC code is translated to C++ and compiled for the Switch's ARM CPU, and its Direct3D 9
-calls are drawn by a native renderer on deko3d. It runs as a homebrew NRO.
+calls are drawn by a native renderer on deko3d.
 
-**Work in progress.** The game boots and plays, but this is a development snapshot, not a release. There is no
-download yet: no NRO, no NSP. This repository holds the source only.
+## How to play it
 
-You need your own copy of the game. No game file, no code or data recompiled from it, and no translated shader is part
-of this repository, and none may be shared.
+Make the game's NSP with **[NX Porting Kit](https://github.com/zhtipu/nx-porting-kit)** (Windows), from your own copy
+of the game: a disc image (.iso) or the game's folder. It is the only way to get a playable build. The app reads your
+game, makes its shaders for the Switch and the precompiled shader cache, applies the graphics settings you choose
+(the tested ones are recommended) and packs one NSP to install on your Switch.
 
-## Status
+You need your own copy of the game and your own Switch keys. No game file, no code or data recompiled from it, and no
+translated shader is part of this repository or its releases, and none may be shared.
+
+The NSP is over 4 GB: install it over USB, or use a memory card formatted as exFAT.
+
+## Status (beta)
 
 - The game boots and plays on the Switch, and every mission's map loads. Tested mostly in handheld mode.
-- About 30 fps in most of the game, with the CPU clocked at 1428 MHz (requested automatically at start) and the
-  settings below.
+- About 30 fps in most of the game with the recommended settings and the CPU at 1428 MHz (requested automatically).
 - Sound, music, movies and cutscenes work. Saving has not been tested much.
 
 ## Current limitations
 
 - **Frame rate in heavy areas.** The open views (the Tangier bazaar and other wide streets with many buildings) are
   limited by the CPU: Unreal Engine 3's rendering thread does about 2,500 draws a frame there. At the console's stock
-  CPU clock (1020 MHz) these views run at about 20 fps; at 1428 MHz they hold 28 to 30 fps. `bourne_cpu_mhz = 0` in
-  `bourne.toml` keeps the stock clock.
+  CPU clock (1020 MHz) these views run at about 20 fps; at 1428 MHz they hold 28 to 30 fps.
 - **CPU overclock.** The port asks the system for 1428 MHz and keeps it (it re-applies it after sleep or a dock
-  change). This uses more battery and runs warmer than stock.
-- **Shaders compiled on first sight.** The Switch compiles each shader variant the first time it is needed, and the
-  compiled code is kept in `deko3d_shaders.bin` next to the NRO. A cache made on the PC from every mission's opening
-  area covers most of the game; areas and enemies it does not cover can make objects appear a fraction of a second late
-  the first time (the variant is built in the background), then never again.
-- **Lowered graphics.** The tested setup renders the 3D scene at 640x360 in handheld mode
-  (`bourne_render_height_handheld = 360` and `bourne_graphics = "Medium"` in `bourne.toml`) and upscales it with
-  FSR 1. Several of the game's own effects are reduced or off through its settings file (`port/tools/bourne_ini_patch.py`
-  patches `Coalesced.ini`): motion blur, lens flares, heat-haze distortion, lower character and particle detail, 2x
-  anisotropic filtering, normal and specular maps one mip lower. Docked mode is less tested.
+  change). This uses more battery and runs warmer than stock. `bourne_cpu_mhz = 0` in `/switch/bourne-nx/bourne.toml`
+  keeps the stock clock.
+- **Shaders.** The NSP carries a precompiled shader cache made on your PC from every mission's opening. A place it does
+  not cover can make an object appear a fraction of a second late the first time (its shader is built in the
+  background), then never again.
+- **Lowered graphics by default.** The recommended settings render the 3D scene at 640x360 in handheld mode, upscaled
+  with FSR 1, and turn off or lower some of the game's effects (motion blur, lens flares, heat haze, some detail).
+  NX Porting Kit lets you choose higher settings for your build; they run slower. Docked mode is less tested.
 - **Occlusion culling off.** The game's own occlusion queries are answered "visible": real answers arrive two to four
   frames late on this renderer and made buildings flicker, so the game draws everything in view.
-- **A rare crash in fights.** A crash has been seen once during a fight, right after long frames while new enemies'
-  shaders were being compiled. It is under investigation.
-- **No standalone NSP yet**, only the NRO (and a forwarder for the home menu).
-- **Windows-only build**, and the build needs the game's files (see below).
+- **A rare crash in fights** has been seen once, right after long frames while new enemies' shaders were being made.
+- **Button prompts** are the Xbox 360's: by default the bottom button acts as A, as on an Xbox pad.
+  `input_xbox_layout = false` in `/switch/bourne-nx/bourne.toml` makes each Switch button act as its own letter.
 
-## Building
+## Building from source
 
 See [docs/building.md](docs/building.md). In short: the SDK is a submodule with this port's changes in `patches/`, the
 code generator translates your own `default.xex`, and the Switch build needs devkitPro.

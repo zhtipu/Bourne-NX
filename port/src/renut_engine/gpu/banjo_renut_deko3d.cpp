@@ -96,25 +96,41 @@ bool Attach(Package &p, const uint8_t *base, size_t size, const char *what) {
   return p.ok;
 }
 
+#if defined(__SWITCH__)
+// src/bourne_nsp.cpp: "<mounted RomFS>/name" when the running NSP has that file.
+extern "C" const char *rex_nsp_romfs_file(const char *name) __attribute__((weak));
+#endif
+
 Packages &Open() {
   std::call_once(g_packages.once, [] {
     Packages &all = g_packages;
     // peggle2-nx: deko3d_glsl.bin beside the NRO first.
-    const std::string path = NextToExecutable("deko3d_glsl.bin").string();
-    if (FILE *f = std::fopen(path.c_str(), "rb")) {
-      Package &p = all.source[0];
-      std::fseek(f, 0, SEEK_END);
-      const long n = std::ftell(f);
-      std::fseek(f, 0, SEEK_SET);
-      if (n > 0) {
-        p.file.resize(size_t(n));
-        if (std::fread(p.file.data(), 1, p.file.size(), f) != p.file.size())
-          p.file.clear();
+    const auto loadPackage = [&all](const std::string &path) {
+      if (all.source[0].ok)
+        return;
+      if (FILE *f = std::fopen(path.c_str(), "rb")) {
+        Package &p = all.source[0];
+        std::fseek(f, 0, SEEK_END);
+        const long n = std::ftell(f);
+        std::fseek(f, 0, SEEK_SET);
+        if (n > 0) {
+          p.file.resize(size_t(n));
+          if (std::fread(p.file.data(), 1, p.file.size(), f) != p.file.size())
+            p.file.clear();
+        }
+        std::fclose(f);
+        if (Attach(p, p.file.data(), p.file.size(), path.c_str()))
+          REXLOG_INFO("[deko3d] GLSL package {}: {} shaders, {} KB", path, p.header->count, p.size >> 10);
       }
-      std::fclose(f);
-      if (Attach(p, p.file.data(), p.file.size(), path.c_str()))
-        REXLOG_INFO("[deko3d] GLSL package {}: {} shaders, {} KB", path, p.header->count, p.size >> 10);
+    };
+    loadPackage(NextToExecutable("deko3d_glsl.bin").string());
+#if defined(__SWITCH__)
+    // A self-contained NSP carries deko3d_glsl.bin in its own RomFS (src/bourne_nsp.cpp exports the path).
+    if (!all.source[0].ok && rex_nsp_romfs_file != nullptr) {
+      if (const char *romfs_path = rex_nsp_romfs_file("deko3d_glsl.bin"))
+        loadPackage(romfs_path);
     }
+#endif
     if (&g_deko3dGlslPackageSize != nullptr && g_deko3dGlslPackageSize >= sizeof(PackageHeader) &&
         Attach(all.source[1], g_deko3dGlslPackage, g_deko3dGlslPackageSize, "the NRO's GLSL package"))
       REXLOG_INFO("[deko3d] GLSL package: {} shaders, {} KB in the NRO", all.source[1].header->count,
@@ -159,8 +175,29 @@ struct DkshCache {
   bool read_only = false;  // a write failed: no more records
   uint64_t added = 0, hits = 0, misses = 0;
   std::string path;
+  // Bourne (2026-11-28): the cache an NX Porting Kit NSP carries in its RomFS (compiled on the PC from the game's own
+  // shaders when the NSP was made), read-only; read after the SD card's, never written.
+  FILE *base = nullptr;
+  std::unordered_map<uint64_t, std::pair<long, uint32_t>> base_index;
 };
 DkshCache g_cache;
+
+// The whole records of a cache file (after its 24-byte head) into 'index'; returns the end of the last whole one.
+long IndexCacheRecords(FILE *file, std::unordered_map<uint64_t, std::pair<long, uint32_t>> &index, long length) {
+  long at = 24;
+  for (;;) {
+    uint64_t key;
+    uint32_t size, magic;
+    if (at + 16 > length || std::fseek(file, at, SEEK_SET) != 0 || std::fread(&key, sizeof(key), 1, file) != 1 ||
+        std::fread(&size, sizeof(size), 1, file) != 1 || std::fread(&magic, sizeof(magic), 1, file) != 1)
+      break;
+    if (size < 64 || size > (16u << 20) || at + 12 + long(size) > length || magic != kDkshMagic)
+      break;
+    index[key] = {at + 12, size};
+    at += 12 + long(size);
+  }
+  return at;
+}
 
 void LoadCache() {
   DkshCache &c = g_cache;
@@ -220,6 +257,26 @@ void LoadCache() {
     }
   }
   REXLOG_INFO("[deko3d] DKSH cache {}: {} variants{}", c.path, c.index.size(), c.file ? "" : " (cannot write it)");
+#if defined(__SWITCH__)
+  // Bourne (2026-11-28): the NSP's own precompiled cache (same compiler flags only: the default ones).
+  if (flags == 1471u && rex_nsp_romfs_file != nullptr) {
+    if (const char *base_path = rex_nsp_romfs_file("deko3d_shaders.bin")) {
+      c.base = std::fopen(base_path, "rb");
+      char head[24] = {};
+      if (c.base && (std::fread(head, 1, sizeof(head), c.base) != sizeof(head) || std::memcmp(head, "BDKC", 4) != 0 ||
+                     std::memcmp(head + 8, kCacheTag, sizeof(kCacheTag)) != 0)) {
+        REXLOG_WARN("[deko3d] DKSH cache {}: another compiler's; not used", base_path);
+        std::fclose(c.base);
+        c.base = nullptr;
+      }
+      if (c.base) {
+        std::fseek(c.base, 0, SEEK_END);
+        IndexCacheRecords(c.base, c.base_index, std::ftell(c.base));
+        REXLOG_INFO("[deko3d] DKSH cache {}: {} precompiled variants", base_path, c.base_index.size());
+      }
+    }
+  }
+#endif
 }
 
 }  // namespace
@@ -335,27 +392,31 @@ void InstallShaderCache() {
       [](uint64_t key, std::vector<uint8_t> &dksh) {
         DkshCache &c = g_cache;
         std::lock_guard<std::mutex> lock(c.mutex);
-        auto it = c.index.find(key);
-        if (it == c.index.end() || !c.file) {
-          c.misses++;
-          return false;
+        // The SD card's cache, then the NSP's precompiled one.
+        for (int source = 0; source < 2; ++source) {
+          auto &index = source == 0 ? c.index : c.base_index;
+          FILE *file = source == 0 ? c.file : c.base;
+          auto it = index.find(key);
+          if (it == index.end() || !file)
+            continue;
+          dksh.resize(it->second.second);
+          uint32_t magic = 0;
+          if (std::fseek(file, it->second.first, SEEK_SET) != 0 ||
+              std::fread(dksh.data(), 1, dksh.size(), file) != dksh.size() ||
+              (std::memcpy(&magic, dksh.data(), sizeof(magic)), magic != kDkshMagic)) {
+            index.erase(it);
+            continue;
+          }
+          c.hits++;
+          return true;
         }
-        dksh.resize(it->second.second);
-        uint32_t magic = 0;
-        if (std::fseek(c.file, it->second.first, SEEK_SET) != 0 ||
-            std::fread(dksh.data(), 1, dksh.size(), c.file) != dksh.size() ||
-            (std::memcpy(&magic, dksh.data(), sizeof(magic)), magic != kDkshMagic)) {
-          c.misses++;
-          c.index.erase(it);
-          return false;
-        }
-        c.hits++;
-        return true;
+        c.misses++;
+        return false;
       },
       [](uint64_t key, const std::vector<uint8_t> &dksh) {
         DkshCache &c = g_cache;
         std::lock_guard<std::mutex> lock(c.mutex);
-        if (!c.file || c.read_only || c.index.count(key) || dksh.size() < 64)
+        if (!c.file || c.read_only || c.index.count(key) || c.base_index.count(key) || dksh.size() < 64)
           return;
         // One write of the whole record at the end of the last whole one, then flushed: a record cut short (the game
         // closed while writing) is the last one, and the next start drops it (LoadCache).

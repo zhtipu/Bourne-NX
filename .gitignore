@@ -10,6 +10,11 @@
 !/docs/
 !/patches/
 
+!/nsp/
+/nsp/*
+!/nsp/loader/
+/nsp/loader/build/
+
 !/port/
 /port/*
 !/port/CMakeLists.txt

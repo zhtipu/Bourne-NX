@@ -2,7 +2,7 @@
 
 This port is built on the work of other projects. Their licenses apply to their code and to the parts of this
 repository derived from it. The rest of this repository (`port/` except `port/thirdparty`, `tools/` except
-`tools/sa2-nx`, `docs/`, `patches/`) is GPL-3.0 (`LICENSE`).
+`tools/sa2-nx`, `docs/`, `patches/`, `nsp/` except the loader) is GPL-3.0 (`LICENSE`).
 
 ## Projects this port is derived from
 
@@ -17,6 +17,7 @@ repository derived from it. The rest of this repository (`port/` except `port/th
 | [XenosRecomp](https://github.com/hedge-dev/XenosRecomp) (reblue fork, with reNut's and banjo-nx's changes) | `port/thirdparty/reblue-XenosRecomp`: the shader translator the shader package is built with (a build tool), with DXC | MIT and the licenses of its `thirdparty/` |
 | [uam](https://github.com/devkitPro/uam) by fincs, with SwitchWakerHD's and banjo-nx's patches | `port/thirdparty/uam`: the deko3d shader compiler, in the NRO and as a PC tool | zlib, MIT (Mesa's files), MPL-2.0 (the patches) |
 | [Dear ImGui](https://github.com/ocornut/imgui) by Omar Cornut | `port/thirdparty/imgui`: a dependency of the renderer's build | MIT |
+| [nx-hbloader](https://github.com/switchbrew/nx-hbloader) and [Carafe](https://github.com/carafe-nx/carafe)'s loader based on it | `nsp/loader`: starts the NRO from the NSP's RomFS (`nsp/loader/LICENSE`) | ISC |
 | [mesa-switch](https://github.com/danfromtico/mesa-switch) on top of [Mesa](https://mesa3d.org), as nfsmw-nx builds it | The Vulkan driver (NVK) linked into the NRO | MIT (Mesa's licenses per file) |
 
 The libraries the SDK and the NRO use (FFmpeg and libmspack under the LGPL, fmt, spdlog, toml++, libnx, Zstandard and

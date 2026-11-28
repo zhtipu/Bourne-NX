@@ -31,6 +31,10 @@
 namespace bourne {
 void ApplyGpuBoost();  // src/bourne_switch.cpp
 void StartCodegenChecks();  // src/bourne_codegen_checks.cpp: the PC's indirect call census (bourne_diag_indirect_census)
+// src/bourne_nsp.cpp: the game data in the running NSP's RomFS ("bournerom:/game_root"), or empty outside the NSP.
+std::string MountNspGameData();
+// src/bourne_nsp.cpp: the settings chosen when the NSP was made (its RomFS's bourne_settings.toml), or empty.
+std::string NspSettings();
 }
 
 class BourneApp : public rex::ReXApp {
@@ -43,11 +47,14 @@ class BourneApp : public rex::ReXApp {
   std::string_view BuiltInConfig() const override {
     // asset_pack_build off: the SDK packs the game folder into one file at boot when there is no pack, and Bourne's
     // 5 GB cannot be one FAT32 file, so every boot spent a minute (black screen) failing at it before using the folder.
-    return "license_mask = 1\n"
-           "sa2_renderer = \"renut\"\n"
-           "renut_gpu_backend = \"deko3d\"\n"
-           "sa2_vsync_relaxed = true\n"
-           "asset_pack_build = false\n";
+    // An NSP made by NX Porting Kit adds the settings chosen there (bourne_settings.toml in its RomFS).
+    static const std::string config = std::string("license_mask = 1\n"
+                                                  "sa2_renderer = \"renut\"\n"
+                                                  "renut_gpu_backend = \"deko3d\"\n"
+                                                  "sa2_vsync_relaxed = true\n"
+                                                  "asset_pack_build = false\n") +
+                                      bourne::NspSettings();
+    return config;
   }
 #endif
 
@@ -74,6 +81,13 @@ class BourneApp : public rex::ReXApp {
     if (!paths.game_data_root.empty()) {
       return;
     }
+#if REX_PLATFORM_SWITCH
+    // The NSP carries the game data in its own RomFS (bourne_nsp.cpp); the SD card copy is only for the NRO.
+    if (const std::string nsp_root = bourne::MountNspGameData(); !nsp_root.empty()) {
+      paths.game_data_root = nsp_root;
+      return;
+    }
+#endif
     if (folder.empty()) {
       return;
     }
