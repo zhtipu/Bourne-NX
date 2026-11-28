@@ -49,7 +49,9 @@ The NSP is over 4 GB: install it over USB, or use a memory card formatted as exF
 
 ## Reporting a bug
 
-[Open a bug report](https://github.com/zhtipu/Bourne-NX/issues/new?template=bug_report.yml). It asks for what you saw,
+# [Open a bug report](https://github.com/zhtipu/Bourne-NX/issues/new?template=bug_report.yml). 
+
+It asks for what you saw,
 a screenshot, the graphics settings you chose in NX Porting Kit, handheld or docked, and the game's log.
 
 The logs are on your SD card, in `/switch/bourne-nx/logs/`:
