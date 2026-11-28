@@ -49,7 +49,7 @@ The NSP is over 4 GB: install it over USB, or use a memory card formatted as exF
 
 ## Reporting a bug
 
-# [Open a bug report](https://github.com/zhtipu/Bourne-NX/issues/new?template=bug_report.yml). 
+[![Open a Bug Report](https://img.shields.io/badge/Open%20a%20Bug%20Report-DC2626?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zhtipu/Bourne-NX/issues/new?template=bug_report.yml)
 
 It asks for what you saw,
 a screenshot, the graphics settings you chose in NX Porting Kit, handheld or docked, and the game's log.
