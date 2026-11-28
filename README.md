@@ -18,6 +18,9 @@ translated shader is part of this repository or its releases, and none may be sh
 
 The NSP is over 4 GB: install it over USB, or use a memory card formatted as exFAT.
 
+# Gameplay
+[![The Bourne Conspiracy - Nintendo Switch Port Gameplay](https://youtube.com)](https://www.youtube.com/watch?v=PvONer62zzY&t=29s)
+
 ## Status (beta)
 
 - The game boots and plays on the Switch, and every mission's map loads. Tested mostly in handheld mode.
