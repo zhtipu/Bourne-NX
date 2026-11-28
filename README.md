@@ -51,14 +51,8 @@ The NSP is over 4 GB: install it over USB, or use a memory card formatted as exF
 
 [![Open a Bug Report](https://img.shields.io/badge/Open%20a%20Bug%20Report-DC2626?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zhtipu/Bourne-NX/issues/new?template=bug_report.yml)
 
-It asks for what you saw,
-a screenshot, the graphics settings you chose in NX Porting Kit, handheld or docked, and the game's log.
-
-The logs are on your SD card, in `/switch/bourne-nx/logs/`:
-
-- `bourne_1.log`, `bourne_2.log`, ...: one for each time you started the game. Attach the highest number (the latest
-  run), right after the problem happened.
-- `rex/rex_crash.log`: only there if the game crashed. Attach it too.
+Add a screenshot and the newest `bourne_N.log` from `/switch/bourne-nx/logs/` on your SD card (and
+`logs/rex/rex_crash.log` if the game crashed).
 
 ## Building from source
 

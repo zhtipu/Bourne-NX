@@ -1,99 +1,38 @@
 name: Bug report
-description: Something wrong in the game (a graphics problem, a crash, sound, controls, a build that fails).
+description: Something wrong in the game.
 labels: ["bug"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for reporting. A screenshot, your settings and the game's log make most problems easy to find.
-
-        **The logs** are on your SD card, in `/switch/bourne-nx/logs/`:
-        - `bourne_1.log`, `bourne_2.log`, ...: one for each time you started the game. Attach the highest number (the
-          latest run), right after the problem happened.
-        - `rex/rex_crash.log`: only there if the game crashed. Attach it too.
   - type: textarea
     id: what
     attributes:
       label: What happened
-      description: What you saw, and where in the game (mission, place, what you were doing). How to make it happen again, if you know.
+      description: What you saw and where in the game. Add a screenshot or video if you can.
     validations:
       required: true
-  - type: textarea
-    id: screenshot
+  - type: dropdown
+    id: settings
     attributes:
-      label: Screenshot or video
-      description: Drag images or a short video here. For a graphics problem this matters most.
+      label: Graphics settings
+      description: The ones you chose in NX Porting Kit.
+      options:
+        - Recommended (unchanged)
+        - I changed some (say which below)
+    validations:
+      required: true
   - type: dropdown
     id: mode
     attributes:
       label: Handheld or docked
       options:
         - Handheld
-        - Docked (TV)
+        - Docked
         - Both
-    validations:
-      required: true
-  - type: dropdown
-    id: handheld_resolution
-    attributes:
-      label: Handheld resolution (chosen in NX Porting Kit)
-      options:
-        - 360p, upscaled (recommended)
-        - 540p, upscaled
-        - 720p
-    validations:
-      required: true
-  - type: dropdown
-    id: docked_resolution
-    attributes:
-      label: TV resolution
-      options:
-        - 720p (recommended)
-        - 1080p
-    validations:
-      required: true
-  - type: dropdown
-    id: anti_aliasing
-    attributes:
-      label: Anti-aliasing
-      options:
-        - On (recommended)
-        - "Off"
-    validations:
-      required: true
-  - type: dropdown
-    id: shadows
-    attributes:
-      label: Shadows
-      options:
-        - Full size (recommended)
-        - Half size
-    validations:
-      required: true
-  - type: dropdown
-    id: effects
-    attributes:
-      label: Game effects
-      options:
-        - Performance (recommended)
-        - Original
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs
-      description: Drag the latest `bourne_N.log` from `/switch/bourne-nx/logs/` here (and `logs/rex/rex_crash.log` if the game crashed).
-    validations:
-      required: true
-  - type: input
-    id: versions
-    attributes:
-      label: Versions
-      description: The Bourne-NX version (shown in NX Porting Kit), the NX Porting Kit version, and your Switch's system version.
-      placeholder: "Bourne-NX 0.1.0, NX Porting Kit 1.1.0, Switch 20.5.0"
-  - type: textarea
-    id: other
-    attributes:
-      label: Anything else
-      description: A bourne.toml you added in /switch/bourne-nx/, an overclock tool, or anything else that might matter.
+      label: Log
+      description: |
+        Attach the newest `bourne_N.log` from `/switch/bourne-nx/logs/` on your SD card
+        (and `logs/rex/rex_crash.log` if the game crashed). Say which settings you changed here too.
