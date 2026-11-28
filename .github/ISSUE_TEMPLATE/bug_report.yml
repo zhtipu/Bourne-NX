@@ -6,26 +6,30 @@ body:
     id: what
     attributes:
       label: What happened
-      description: What you saw and where in the game.
+      description: What you saw, and where in the game (the mission, the place, what you were doing).
+      placeholder: "In the Paris apartment fight, a dark band covers Bourne's legs at the bottom of the screen."
     validations:
       required: true
   - type: textarea
     id: screenshot
     attributes:
       label: Screenshot or video
-      description: Drag a screenshot or a short video here. For a graphics problem it helps the most.
+      description: |
+        Drag a screenshot or a short video here. For a graphics problem it helps the most.
+        On the Switch, press the Capture button; the pictures are in Album, or on the SD card in `/Nintendo/Album/`.
   - type: dropdown
     id: settings
     attributes:
       label: Graphics settings
-      description: The ones you chose in NX Porting Kit.
+      description: The ones you chose in NX Porting Kit before building the NSP.
       options:
         - Recommended (unchanged)
-        - I changed some (say which below)
+        - I changed some (say which in the log box below)
   - type: dropdown
     id: mode
     attributes:
       label: Handheld or docked
+      description: How you were playing when it happened.
       options:
         - Handheld
         - Docked
@@ -35,7 +39,12 @@ body:
     attributes:
       label: Log
       description: |
-        Attach the newest `bourne_N.log` from `/switch/bourne-nx/logs/` on your SD card
-        (and `logs/rex/rex_crash.log` if the game crashed). Say which settings you changed here too.
+        The game writes a log every time it runs. To find it:
+        1. Turn the Switch off and put its SD card in your PC (or copy the files over USB or FTP).
+        2. Open the folder `switch/bourne-nx/logs/` on the card.
+        3. Find the `bourne_N.log` file with the **highest number** (`bourne_7.log` is newer than `bourne_6.log`): that is your last run. Play until the problem happens, then take that one.
+        4. Drag it into this box.
+
+        If the game crashed, also drag in `switch/bourne-nx/logs/rex/rex_crash.log`.
     validations:
       required: true
