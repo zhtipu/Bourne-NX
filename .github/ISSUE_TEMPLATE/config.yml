@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Making the NSP (NX Porting Kit)
+    url: https://github.com/zhtipu/nx-porting-kit
+    about: The app that builds the game's NSP from your own copy. Its download and instructions are there.

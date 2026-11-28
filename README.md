@@ -47,6 +47,17 @@ The NSP is over 4 GB: install it over USB, or use a memory card formatted as exF
 - **Button prompts** are the Xbox 360's: by default the bottom button acts as A, as on an Xbox pad.
   `input_xbox_layout = false` in `/switch/bourne-nx/bourne.toml` makes each Switch button act as its own letter.
 
+## Reporting a bug
+
+[Open a bug report](https://github.com/zhtipu/Bourne-NX/issues/new?template=bug_report.yml). It asks for what you saw,
+a screenshot, the graphics settings you chose in NX Porting Kit, handheld or docked, and the game's log.
+
+The logs are on your SD card, in `/switch/bourne-nx/logs/`:
+
+- `bourne_1.log`, `bourne_2.log`, ...: one for each time you started the game. Attach the highest number (the latest
+  run), right after the problem happened.
+- `rex/rex_crash.log`: only there if the game crashed. Attach it too.
+
 ## Building from source
 
 See [docs/building.md](docs/building.md). In short: the SDK is a submodule with this port's changes in `patches/`, the

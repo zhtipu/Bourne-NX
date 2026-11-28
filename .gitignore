@@ -4,6 +4,7 @@
 !/.gitignore
 !/.gitattributes
 !/.gitmodules
+!/.github/
 !/README.md
 !/LICENSE
 !/THIRD_PARTY_NOTICES.md
