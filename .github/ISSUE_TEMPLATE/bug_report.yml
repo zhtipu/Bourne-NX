@@ -17,8 +17,6 @@ body:
       options:
         - Recommended (unchanged)
         - I changed some (say which below)
-    validations:
-      required: true
   - type: dropdown
     id: mode
     attributes:
@@ -27,8 +25,6 @@ body:
         - Handheld
         - Docked
         - Both
-    validations:
-      required: true
   - type: textarea
     id: logs
     attributes:
@@ -36,3 +32,5 @@ body:
       description: |
         Attach the newest `bourne_N.log` from `/switch/bourne-nx/logs/` on your SD card
         (and `logs/rex/rex_crash.log` if the game crashed). Say which settings you changed here too.
+    validations:
+      required: true
